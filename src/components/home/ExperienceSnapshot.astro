@@ -1,11 +1,11 @@
 ---
 import { experience } from '@data/experience';
 import SectionHeading from '@components/ui/SectionHeading.astro';
-import StatusBadge from '@components/ui/StatusBadge.astro';
 import Button from '@components/ui/Button.astro';
 
 const typeLabels = {
-  leadership: 'Organization',
+  leadership: 'Leadership',
+  community: 'Community Engagement',
   internship: 'Internship',
   initiative: 'Initiative',
 } as const;
@@ -24,10 +24,12 @@ const typeLabels = {
       <article class="exp-snap__row">
         <div class="exp-snap__meta">
           <span class="type-index">{typeLabels[item.type]}</span>
-          <p class="font-mono-meta exp-snap__period">
-            {item.period ?? 'Period: TODO (owner confirmation)'}
-          </p>
-          {item.status === 'draft' && <StatusBadge status="Draft" size="sm" />}
+          {item.period && (
+            <p class="font-mono-meta exp-snap__period">{item.period}</p>
+          )}
+          {item.location && (
+            <p class="font-mono-meta exp-snap__period">{item.location}</p>
+          )}
         </div>
 
         <div class="exp-snap__content">

@@ -1,0 +1,332 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '@layouts/PageLayout.astro';
+import ProjectCard from '@components/work/ProjectCard.astro';
+import { profile } from '@data/profile';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+
+type FilterKey = 'all' | 'systems' | 'strategy' | 'security' | 'creative';
+
+function getFilterGroup(category: string): Exclude<FilterKey, 'all'> {
+  if (
+    category === 'System Analysis & Development' ||
+    category === 'Digital Product / System Development'
+  ) {
+    return 'systems';
+  }
+  if (category === 'Business & Strategic Analysis') {
+    return 'strategy';
+  }
+  if (
+    category === 'Technical Labs / Cybersecurity Fundamentals' ||
+    category === 'Website Security / WordPress'
+  ) {
+    return 'security';
+  }
+  return 'creative';
+}
+
+const filters: { key: FilterKey; label: string; count: number }[] = [
+  { key: 'all', label: 'All Work', count: allProjects.length },
+  {
+    key: 'systems',
+    label: 'Systems & Products',
+    count: allProjects.filter((p) => getFilterGroup(p.data.category) === 'systems').length,
+  },
+  {
+    key: 'strategy',
+    label: 'Business & Strategy',
+    count: allProjects.filter((p) => getFilterGroup(p.data.category) === 'strategy').length,
+  },
+  {
+    key: 'security',
+    label: 'Security & Labs',
+    count: allProjects.filter((p) => getFilterGroup(p.data.category) === 'security').length,
+  },
+  {
+    key: 'creative',
+    label: 'Creative & Early Web',
+    count: allProjects.filter((p) => getFilterGroup(p.data.category) === 'creative').length,
+  },
+];
+---
+
+<PageLayout
+  title={`Work — ${profile.displayName}`}
+  description="Curated archive of system analysis, digital products, strategic frameworks, security labs, creative media, and early web prototypes."
+>
+  <section class="work-hero container-editorial">
+    <div class="grid-editorial work-hero__grid">
+      <div class="work-hero__meta">
+        <span class="type-index">01 / WORK ARCHIVE</span>
+      </div>
+      <div class="work-hero__main">
+        <h1 class="type-h1 work-hero__title">Selected projects, analysis, and practice</h1>
+        <p class="type-lead work-hero__lead">
+          A structured archive spanning system requirements, application workflows, business analysis, cybersecurity practice labs, creative media, and early web prototypes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-archive container-editorial" aria-label="Project archive">
+    <!-- Category Filter Bar -->
+    <div class="work-filters" data-work-filters>
+      <div class="work-filters__group" role="group" aria-label="Filter projects by category">
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            class:list={['filter-chip', idx === 0 && 'is-active']}
+            data-filter-btn={f.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{f.label}</span>
+            <span class="filter-chip__count">{f.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <p class="font-mono-meta work-filters__status" aria-live="polite" data-filter-status>
+        Showing {allProjects.length} of {allProjects.length} entries
+      </p>
+    </div>
+
+    <!-- Curated Mixed Composition Grid -->
+    <div class="work-grid" data-work-grid>
+      {allProjects.map((project, idx) => {
+        const group = getFilterGroup(project.data.category);
+        const variant =
+          idx === 0 ? 'featured' : project.data.featured ? 'standard' : 'compact';
+        const indexStr = `0${idx + 1}`;
+        return (
+          <div
+            class:list={[
+              'work-grid__item',
+              variant === 'featured' && 'work-grid__item--wide',
+            ]}
+            data-project-item
+            data-filter-group={group}
+          >
+            <ProjectCard
+              project={project}
+              variant={variant}
+              indexNumber={indexStr}
+              mode="archive"
+            />
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Empty State -->
+    <div class="work-empty surface-panel" data-work-empty hidden>
+      <p class="type-h3 work-empty__title">No entries match this filter</p>
+      <p class="type-sm work-empty__desc">
+        Try selecting another category or reset to view all seven portfolio entries.
+      </p>
+      <button type="button" class="filter-chip is-active" data-filter-reset>
+        Show all work
+      </button>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .work-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .work-hero__grid {
+    align-items: baseline;
+    row-gap: 1rem;
+  }
+
+  .work-hero__meta {
+    grid-column: 1 / -1;
+  }
+
+  .work-hero__main {
+    grid-column: 1 / -1;
+  }
+
+  .work-hero__title {
+    margin: 0 0 1rem;
+  }
+
+  .work-hero__lead {
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .work-hero__meta {
+      grid-column: 1 / span 4;
+    }
+
+    .work-hero__main {
+      grid-column: 5 / span 8;
+    }
+  }
+
+  .work-archive {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .work-filters__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.35rem;
+    padding: 0.4rem 0.85rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink-secondary);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-chip:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .filter-chip.is-active {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .filter-chip__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    opacity: 0.8;
+  }
+
+  .work-filters__status {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .work-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gutter);
+  }
+
+  .work-grid__item[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-grid__item--wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .work-empty {
+    margin-top: 2rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .work-empty[hidden] {
+    display: none;
+  }
+
+  .work-empty__title {
+    margin: 0;
+  }
+
+  .work-empty__desc {
+    margin: 0 0 0.5rem;
+  }
+</style>
+
+<script>
+  function initWorkFilters() {
+    const filterBar = document.querySelector<HTMLElement>('[data-work-filters]');
+    const grid = document.querySelector<HTMLElement>('[data-work-grid]');
+    const emptyState = document.querySelector<HTMLElement>('[data-work-empty]');
+    const statusEl = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    if (!filterBar || !grid || filterBar.dataset.bound === 'true') return;
+    filterBar.dataset.bound = 'true';
+
+    const buttons = filterBar.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const items = grid.querySelectorAll<HTMLElement>('[data-project-item]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+    const total = items.length;
+
+    const applyFilter = (key: string) => {
+      let visibleCount = 0;
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filterBtn === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      items.forEach((item) => {
+        const matches = key === 'all' || item.dataset.filterGroup === key;
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Showing ${visibleCount} of ${total} entries`;
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filterBtn ?? 'all');
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => applyFilter('all'));
+    }
+  }
+
+  initWorkFilters();
+  document.addEventListener('astro:page-load', initWorkFilters);
+</script>

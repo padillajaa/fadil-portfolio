@@ -1,210 +1,200 @@
-# Product Blueprint — Fadil Fradika Portfolio
+# Product Blueprint — Fadil Fradika Portfolio (Updated)
+
+**Revision date:** 30 November 2026  
+**Owner:** Fadillah Fradika Putra (public display name: Fadil Fradika)
 
 ## 1. Product vision
 
-Membangun personal portfolio yang memperkenalkan Fadil sebagai mahasiswa Sistem Informasi dengan minat pada hubungan antara bisnis, sistem, dan teknologi. Website harus menunjukkan cara berpikir, kontribusi, proses analisis, kemampuan berkolaborasi, serta pengalaman teknis secara jelas dan kredibel.
+Build a personal professional portfolio that presents Fadil as an Information Systems student developing capabilities at the intersection of business, people, and technology. The portfolio should show how he understands needs, structures problems, contributes to digital solutions, coordinates people, and participates in academic and community initiatives.
 
-Website bukan sekadar CV online dan bukan showcase coding semata. Ia adalah representasi profesional yang membantu pengunjung memahami:
+This is not a CV dump and not a code-only developer portfolio. It should communicate a coherent professional direction supported by real projects, clear personal contributions, and evidence.
 
-1. Siapa Fadil dan bidang apa yang sedang ia kembangkan.
-2. Masalah seperti apa yang ia minati.
-3. Bagaimana ia menganalisis kebutuhan dan merancang solusi.
-4. Apa kontribusi nyata yang pernah ia lakukan.
-5. Bagaimana pengunjung dapat menghubunginya.
+## 2. Positioning and identity
 
-## 2. Positioning
+**Primary positioning:** Information Systems Student | Business & System Analysis | Digital Project Collaboration  
+**Core identity:** Business × Systems × Technology  
+**Approved hero headline:** “I connect business needs, people, and technology to shape thoughtful digital systems.”
 
-**Primary positioning:** Information Systems Student | Business & System Analysis | Digital Project Coordination
+**Supporting statement:** “I explore how people and organizations work, translate needs into structured requirements, and collaborate on practical digital solutions.”
 
-**Core idea:** Business × Systems × Technology
+Use “Fadil Fradika” as the primary display name. Use “Fadillah Fradika Putra” in formal academic references, author credits, metadata, and CV details where appropriate.
 
-**Draft tagline:** “I connect business needs with thoughtful digital systems.”
+Do not position Fadil as a senior developer, expert consultant, or professional project manager. Present him as a developing Information Systems practitioner with experience across academic projects, student leadership, digital media, and hands-on technical learning.
 
-**Supporting statement:** “Understanding problems, structuring requirements, and collaborating to shape practical digital solutions.”
+## 3. Audience and questions
 
-Jangan memposisikan Fadil sebagai senior developer, expert analyst, atau project manager profesional. Ia adalah mahasiswa Sistem Informasi yang sedang membangun kompetensi dan portofolio melalui proyek akademik, organisasi, pengalaman magang, dan eksperimen teknis.
+Primary audiences:
+- Recruiters seeking interns or entry-level candidates in Business Analysis, System Analysis, IT Project Coordination, Product Operations, or Digital Business.
+- Lecturers, academic collaborators, and peers.
+- Potential collaborators, organizations, communities, and local businesses.
 
-## 3. Target audiences
+The site should quickly answer:
+1. Who is Fadil?
+2. What kind of problems and work does he focus on?
+3. What projects, academic collaborations, and community activities has he contributed to?
+4. What was his personal role versus the team's work?
+5. What tools and methods has he actually practiced?
+6. What is completed, ongoing, a prototype, an academic contribution, or an early experiment?
+7. How can someone contact him?
 
-- Recruiter dan perusahaan yang mencari intern atau entry-level talent di area Business Analyst, System Analyst, Product/Project Coordination, atau Digital Business.
-- Dosen, pembimbing, dan rekan akademik yang ingin melihat proyek dan proses pembelajaran.
-- Calon rekan kolaborasi, organisasi, komunitas, dan pelaku usaha.
+## 4. Product principles
 
-## 4. Main user questions
+1. **Clarity before decoration.** The visual design should make information easier to understand.
+2. **Evidence over claims.** Prefer real screenshots, diagrams, repository links, official event references, and explicit role descriptions.
+3. **Honest contribution.** Separate individual work from team outcomes.
+4. **Motion with purpose.** Animation should support orientation, hierarchy, or feedback.
+5. **Status transparency.** Clearly distinguish completed, in-progress, prototype, academic collaboration, and early experiment.
+6. **Accessible and responsive.** Design for keyboard, touch, reduced motion, and all viewport sizes.
+7. **Low-maintenance content.** Add or update entries through Markdown/MDX and structured data; no admin panel or database in V1.
+8. **Curated, not crowded.** The home page should highlight only the strongest work; supporting work belongs in the Work index or Experience page.
 
-Website harus menjawab pertanyaan berikut dengan cepat:
+## 5. Information architecture and sitemap
 
-- Siapa Fadil?
-- Apa fokus profesionalnya?
-- Proyek apa yang pernah ia kerjakan?
-- Apa peran dan kontribusi pribadinya di setiap proyek?
-- Tools dan keterampilan apa yang pernah dipraktikkan?
-- Apakah proyek tersebut selesai, berjalan, atau masih berupa rancangan?
-- Bagaimana cara menghubunginya?
+Keep the top-level navigation compact:
+- `/` — Home
+- `/work/` — Work & Projects
+- `/about/` — About
+- `/experience/` — Experience, Leadership & Academic Contributions
 
-## 5. Product principles
-
-1. **Clarity before decoration.** Informasi harus mudah dipahami sebelum menambah efek visual.
-2. **Proof over claims.** Tampilkan bukti, proses, diagram, screenshot asli, dan kontribusi yang dapat dijelaskan.
-3. **Motion with purpose.** Setiap animasi harus memberi feedback, membantu orientasi, atau memperkuat hierarki.
-4. **Lightweight by design.** Hindari ketergantungan dan JavaScript yang tidak dibutuhkan.
-5. **Honest project status.** Status, peran, hasil, dan teknologi harus sesuai kondisi sebenarnya.
-6. **Responsive by default.** Desktop, tablet, dan mobile harus dirancang sejak awal.
-7. **Easy to maintain.** Menambah proyek tidak boleh memerlukan pembuatan layout baru.
-
-## 6. Sitemap and page responsibilities
+Contact remains a clear home/about section and footer action, not a separate route in V1.
 
 ### `/` — Home
 
-Tujuan: memberi kesan pertama yang kuat dan memperkenalkan identitas utama.
+Recommended section order:
+1. Hero: name, approved headline, concise supporting copy, primary CTA to Work, secondary CTA to About.
+2. Brief introduction: a short personal-professional statement.
+3. Selected Work: 3–4 entries maximum, selected for range and evidence.
+4. Capabilities: Business & System Analysis; Digital Product Development; Project Coordination & Leadership; Technical & Creative Practice.
+5. Experience snapshot: MASIF leadership, Pandawa Digital Media/Lesgow, and a small academic/community highlight.
+6. Contact CTA and footer.
 
-Urutan bagian yang disarankan:
+Do not turn the home page into a long CV. Use short summaries and link to detail pages.
 
-1. Compact navigation.
-2. Hero: nama, positioning, tagline, CTA ke selected work dan about/contact.
-3. Short introduction: ringkasan siapa Fadil.
-4. Selected work: 3 proyek utama.
-5. Capabilities: business/system analysis, project coordination, digital technology.
-6. Working approach: understand → structure → design → collaborate → improve.
-7. Experience snapshot: organisasi dan magang.
-8. Contact CTA dan footer.
+### `/work/` — Work index
 
-### `/work/` — Project index
+Use a small set of filters/categories:
+- **Systems & Digital Products:** MASIF Information System; Monitoring Hasil Tani (including its associated academic-contribution context); Yuk Travel prototype.
+- **Business & Strategic Analysis:** Desa Kwangsen analysis.
+- **Academic Collaboration:** ICETECH 2026 program listing associated by owner confirmation with the Monitoring Hasil Tani application-development work. Treat this as an academic context for the same Monitoring Hasil Tani project, not as a separate project card.
+- **Technical Practice & Security:** Linux & Security Practice Labs; WordPress Website Hardening.
+- **Creative & Digital Media:** Irawan Gym promotional video and poster.
 
-Tujuan: menampilkan seluruh proyek dengan filter kategori yang mudah dipahami.
+Each card should show title, category, truthful status, short summary, personal role, and a suitable real visual. Do not use invented product screenshots. Where real assets are unavailable, use a clearly labeled original schematic or typographic cover.
 
-Kategori awal:
-- System & Digital Projects.
-- Business & Strategic Analysis.
-- Technical Labs & Security.
+### `/work/[slug]/` — Case study
 
-Setiap kartu proyek menampilkan judul, kategori, status, ringkasan satu kalimat, tahun jika sudah dikonfirmasi, dan visual yang relevan.
+Use a shared template:
+1. Title, category, status, year when verified, and personal role.
+2. Context and problem.
+3. Objective.
+4. Scope and constraints.
+5. Personal contribution (clearly separated from team work).
+6. Process and key decisions.
+7. Deliverables/current state.
+8. Tools/methods with usage labels (used, practiced, explored, planned).
+9. Evidence/gallery, only when assets are approved for publication.
+10. Reflection and next steps.
 
-### `/work/[slug]/` — Case study detail
-
-Tujuan: menunjukkan kualitas cara berpikir, bukan sekadar gambar hasil akhir.
-
-Template case study:
-1. Project header: title, category, status, year (opsional), role.
-2. Short overview.
-3. Context and problem.
-4. Objective.
-5. My contribution — pisahkan kontribusi pribadi dari pekerjaan tim.
-6. Process and decisions.
-7. Deliverables / current state.
-8. Tools and technologies — label used, explored, atau planned bila diperlukan.
-9. Reflection and next steps.
-10. Related projects.
-
-Section boleh tidak ditampilkan bila datanya belum tersedia. Jangan mengisi bagian kosong dengan narasi generik.
+Hide unavailable sections rather than filling them with generic copy. A short, accurate case study is better than an inflated one.
 
 ### `/about/` — About
 
-Tujuan: menampilkan cerita profesional dan konteks akademik.
+Include:
+- Personal-professional introduction.
+- Education: S1 Sistem Informasi, Universitas PGRI Madiun (2024–present; confirm wording before launch).
+- Interests: business analysis, system analysis, digital product development, project coordination, and digital business.
+- Working style: collaborative, sociable, adaptable, enjoys organizing people/tasks/ideas.
+- A concise learning philosophy: technology should respond to real people and organizational needs.
+- Links to selected work and experience.
 
-Isi:
-- Intro personal-professional.
-- Education: S1 Sistem Informasi, Universitas PGRI Madiun.
-- Areas of interest.
-- Capabilities and learning areas.
-- Working style: kolaboratif, adaptif, suka merapikan kebutuhan dan mengarahkan pekerjaan.
-- Link ke experience dan selected work.
+Do not publish GPA, phone number, home address, or other personal information unless explicitly approved. Avoid hard-coding semester number because it changes.
 
-Jangan menambahkan GPA, semester terkini, atau tanggal yang dapat berubah tanpa konfirmasi.
+### `/experience/` — Experience, leadership & academic contributions
 
-### `/experience/` — Experience & leadership
+Organize into three editorial groups rather than a long chronological CV:
+1. **Leadership & Community:** HMPS MASIF — Ketua Umum; Traditional Games Festival/community engagement activity.
+2. **Professional & Organizational Experience:** MBKM Mandiri — Pandawa Digital Media / Lesgow Madiun; P2MW — BOXRUN as an initiative (latest status must be reconfirmed).
+3. **Academic Collaboration:** ICETECH 2026 program listing associated with the Monitoring Hasil Tani application-development contribution. Show this as an academic-context note or evidence item within the Monitoring Hasil Tani case study, not as a second project or duplicated experience entry.
 
-Tujuan: menampilkan pengalaman di luar proyek akademik.
+The festival is an activity under MASIF leadership/community engagement, not a separate employment role. The ICETECH 2026 listing should be described as an academic-collaboration/program reference attached to the single Monitoring Hasil Tani project, based on the owner's confirmation. The public rundown supports the exact listed academic title, author names, room, and date; the connection to the Monitoring Hasil Tani website is based on the owner's direct confirmation. Do not describe it as a published paper unless publication evidence is provided.
 
-- Ketua Umum HMPS MASIF.
-- MBKM Mandiri — Pandawa Digital Media / Lesgow Madiun.
-- P2MW — BOXRUN.
+## 6. Homepage featured-work recommendation
 
-Periode ditampilkan hanya setelah dikonfirmasi.
+Recommended order, subject to actual asset availability:
+1. **MASIF Information System** — demonstrates requirements exploration, organizational business rules, module/workflow design, and cross-team coordination.
+2. **Monitoring Hasil Tani** — demonstrates workflow analysis and application development in an agricultural reporting context.
+3. **Desa Kwangsen Strategic & Value Chain Analysis** — demonstrates business and strategic analysis beyond software development.
 
-### Contact
+The ICETECH 2026 academic listing belongs as supporting context within the Monitoring Hasil Tani entry, based on the owner's confirmation that the application-development contribution relates to the Monitoring Hasil Tani website. Do not create a separate Digital Forest Monitoring project card or count it as an additional project. If a fourth homepage card is needed for visual balance, select a supporting project only when its evidence and current status justify the space; otherwise feature three strong projects.
 
-Versi pertama dapat berupa section di Home dan About, bukan route terpisah.
+If the home layout only supports three cards gracefully, show the first three and provide a visible “View all work” link to the Work index. Do not compress the layout or overfill the home page just to show every item.
 
-- Email publik melalui `mailto:` setelah alamat dikonfirmasi.
-- LinkedIn dan GitHub setelah URL dikonfirmasi.
-- Tombol copy email hanya bila email final tersedia.
-- Jangan menambahkan formulir kontak backend pada versi pertama.
+## 7. Experience and contribution architecture
 
-## 7. Information architecture and content model
+The site should communicate four complementary dimensions:
 
-Gunakan Astro Content Collections untuk koleksi `projects` dengan schema yang memvalidasi field seperti:
+- **Business & Systems:** needs analysis, workflow thinking, requirements exploration, business frameworks, and digital solution design.
+- **Leadership & Collaboration:** student organization leadership, team coordination, community activity, and project alignment.
+- **Digital & Technical Practice:** web technologies, Linux/security labs, website hardening, and application development contribution.
+- **Creative & Communication:** video editing, promotional visual work, digital content, and media collaboration.
 
-- `title`
-- `description`
-- `category`
-- `status`
-- `year` (optional)
-- `role`
-- `featured`
-- `coverImage` (optional)
-- `technologies` (array dengan label kategori/tingkat penggunaan bila perlu)
-- `links` (optional)
-- `contributions` (array)
-- `visibility` atau `draft` flag bila perlu
+This is a narrative structure, not a claim of expert-level proficiency.
 
-Konten detail ditulis di Markdown/MDX. Data profil, skills, dan experience disimpan di file terstruktur dalam `src/data/` atau koleksi yang sesuai.
+## 8. Content model and data architecture
 
-## 8. Architecture decision
+Continue using Astro Content Collections/Content Layer with Markdown/MDX for work entries and structured TypeScript data for profile and experience.
 
-### Version 1
+Keep existing schema compatibility. Do not rename or break current fields without inspecting `src/content.config.ts` first. Extend only where necessary. Suggested optional fields:
+- `kind`: project | academic-collaboration | technical-lab | creative-work
+- `statusLabel`: explicit human-readable status
+- `sourceLinks`: public evidence links
+- `visibility`: featured | supporting | archive
+- `contributionNote`: short explanation of individual contribution
+- `evidenceNote`: what is verifiable and what remains unconfirmed
 
-- Static-first website generated by Astro.
+If schema changes are unnecessary, preserve the current schema and represent this information in Markdown body content.
+
+## 9. Architecture decisions (V1)
+
+- Astro static output.
 - TypeScript.
-- Astro Content Collections + Markdown/MDX.
-- Tailwind CSS dan custom CSS design tokens.
-- Native browser APIs dan CSS untuk interaksi utama.
-- No database.
-- No custom admin dashboard.
-- No user login or account system.
-- No server-side application unless a real requirement appears.
-
-### Why no database/admin panel yet?
-
-Konten portofolio berubah sesekali dan dikelola oleh satu pemilik. Git-based content files memberikan struktur, version history, backup, dan proses pembaruan yang cukup. Admin panel dan database menambah permukaan keamanan, biaya pemeliharaan, dan kompleksitas yang belum sebanding dengan manfaatnya.
-
-### Future extension path
-
-Jika kebutuhan berubah, pertimbangkan headless CMS berbasis Git atau layanan CMS lain. Jangan membangun custom admin panel sebelum ada kebutuhan nyata, misalnya banyak editor, perubahan konten sangat sering, atau kebutuhan workflow publikasi.
-
-## 9. Non-functional requirements
-
-- Responsive layout dari mobile sampai desktop lebar.
-- Semantic HTML dan aksesibilitas keyboard.
-- `prefers-reduced-motion` dihormati.
-- Kontras teks dan state focus memadai.
-- Gambar teroptimasi dan memiliki alt text yang relevan.
-- Hindari autoplay media bersuara.
-- SEO dasar: title unik, meta description, canonical, Open Graph, sitemap, robots.
-- Performance: minimalkan client JavaScript; ukur hasil build dan Core Web Vitals setelah deployment.
-- Error states: 404 page yang konsisten dengan desain.
-- Semua link eksternal jelas dan aman.
+- Astro Content Collections / Markdown / MDX.
+- Custom CSS design tokens plus Tailwind CSS utilities.
+- CSS/native browser motion where sufficient.
+- GitHub for source/version control.
+- Cloudflare Workers with Static Assets for hosting/deployment.
+- No database, no custom admin panel, no authentication, and no SSR for the V1 portfolio.
 
 ## 10. Success criteria
 
-Versi pertama dianggap layak jika:
+- Visitors understand the Business × Systems × Technology positioning quickly.
+- The home page features a coherent selection rather than every activity.
+- Each work entry shows an accurate status and personal contribution.
+- Academic/community experience is visible without making the site feel like a long CV.
+- The ICETECH academic listing is connected to the Monitoring Hasil Tani case study as one project context, without duplicate project cards or double-counted experience.
+- Evidence links and screenshots are real and approved.
+- No fabricated metrics, publication status, awards, results, or technology usage.
+- The site remains responsive, accessible, fast, and maintainable.
 
-- Pengunjung memahami positioning Fadil dalam beberapa detik.
-- Tiga proyek utama memiliki narasi yang kredibel dan kontribusi personal yang jelas.
-- Navigasi dan project detail berfungsi di desktop serta mobile.
-- Tidak ada konten placeholder atau tautan palsu yang tampil publik.
-- Build berhasil tanpa error dan tidak ada error console kritis.
-- Motion terasa halus tetapi tidak menghambat aksesibilitas atau performa.
-- Penambahan proyek baru cukup melalui satu file konten dan aset terkait.
+## 11. Open items before public launch
 
-## 11. Constraints and unknowns
+- Confirm exact period for HMPS MASIF and MBKM experience.
+- Confirm latest status of MASIF, Monitoring Hasil Tani, and BOXRUN.
+- Confirm whether the ICETECH work was presented, accepted, published, or only listed in the program; current public evidence supports the program listing and author names only.
+- Add a more detailed description of Fadil's development contribution to the Monitoring Hasil Tani website (specific tasks, tools, and deliverables). The owner has confirmed that the application-development contribution associated with the ICETECH listing is the Monitoring Hasil Tani website project. Keep this as one project unless the owner later corrects the relationship.
+- Confirm whether Irawan Gym video and poster may be publicly displayed and whether the business name/client attribution is approved.
+- Confirm whether Yuk Travel should be shown as an academic/personal prototype and whether the live preview is still functional.
+- Collect original screenshots, diagrams, poster image, and video link.
+- Confirm public email, LinkedIn URL, and CV file before adding contact links.
+- Confirm final display-name and education wording before launch.
 
-Belum tersedia di paket ini:
-- Source code website lama.
-- Foto profil/kegiatan asli.
-- Screenshot produk dan diagram yang sudah disetujui untuk publik.
-- Email, LinkedIn, GitHub URL final.
-- Periode pasti pengalaman dan proyek.
-- Domain dan hosting final.
+---
 
-Agent wajib menandai hal-hal ini sebagai TODO, bukan mengarangnya.
+## Public evidence references
+
+- UNIPMA news, “Masif UNIPMA Edukasi Warga Lewat Praktik Permainan Tradisional, Upaya Nyata Lestarikan Budaya” (3 November 2026): https://unipma.ac.id/berita/1496/masif-unipma-edukasi-warga-lewat-praktik-permainan-tradisional-upaya-nyata-lestarikan-budaya
+- ICETECH 2026 rundown (22 October 2026), including “Requirements Analysis for the Development of a Digital Forest Monitoring Application” and its listed authors: https://icetech.unipma.ac.id/index.php/icetech2026/index/pages/view/rundown
+- GitHub repository `padillajaa/Myporto`, including the old portfolio files and Irawan Gym video/poster thumbnail assets: https://github.com/padillajaa/Myporto
+- GitHub repository `padillajaa/pesantravel.github.io`, containing the Yuk Travel static HTML/CSS prototype: https://github.com/padillajaa/pesantravel.github.io
+
+The owner confirms that the application-development contribution associated with the ICETECH 2026 listing is the development of the Monitoring Hasil Tani website. Keep this as one consolidated portfolio project; the ICETECH listing is academic context within that entry, not a separate Digital Forest Monitoring project. The owner also confirms the Irawan Gym video/poster and Yuk Travel prototype as his work. Public references corroborate the conference-program listing and repository artifacts; they do not independently establish the owner-confirmed project linkage, publication outcomes, project metrics, or implementation details beyond what is explicitly described above.

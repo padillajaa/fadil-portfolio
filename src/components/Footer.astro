@@ -27,21 +27,21 @@ import { profile } from '@data/profile';
             {profile.contact.email ? (
               <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
             ) : (
-              <span class="site-footer__todo">Email — TODO: owner confirmation</span>
+              <span class="site-footer__todo">Email — Available soon</span>
             )}
           </li>
           <li>
             {profile.contact.linkedin ? (
               <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             ) : (
-              <span class="site-footer__todo">LinkedIn — TODO: owner confirmation</span>
+              <span class="site-footer__todo">LinkedIn — Coming soon</span>
             )}
           </li>
           <li>
             {profile.contact.github ? (
               <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             ) : (
-              <span class="site-footer__todo">GitHub — TODO: owner confirmation</span>
+              <span class="site-footer__todo">GitHub — Coming soon</span>
             )}
           </li>
         </ul>

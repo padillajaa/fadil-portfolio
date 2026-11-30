@@ -13,6 +13,8 @@ const projects = defineCollection({
       'Business & Strategic Analysis',
       'Technical Labs / Cybersecurity Fundamentals',
       'Website Security / WordPress',
+      'Creative & Digital Media',
+      'Early Web Development',
     ]),
     status: z.enum(['In Progress', 'Academic', 'Prototype', 'Completed', 'Concept']),
     year: z.number().optional(),

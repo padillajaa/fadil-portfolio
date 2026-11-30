@@ -1,235 +1,234 @@
-# Content Specification — Fadil Fradika
+# Content Specification — Fadil Fradika (Updated)
 
-## 1. Personal identity
+**Revision date:** 30 November 2026  
+**Public display name:** Fadil Fradika  
+**Formal name:** Fadillah Fradika Putra  
+**Education:** S1 Sistem Informasi, Universitas PGRI Madiun (2024–present; confirm final public wording)  
+**Website language:** English for V1
 
-**Preferred display name:** Fadil Fradika  
-**Full academic name (confirm before public use):** Fadillah Fradika Putra  
-**Education:** S1 Sistem Informasi, Universitas PGRI Madiun  
-**Academic entry year:** 2024  
-**Expected graduation:** 2028 (confirm before public use)  
-**Primary language for website:** English  
-**Secondary language:** Indonesian option may be added after the first English version is stable.
+> Content rule: publish only claims supported by owner confirmation or a reliable public reference. When status, dates, tools, deliverables, or outcomes are unknown, omit them or mark them for owner review. Do not inflate the owner's role in collaborative work.
 
-Do not publish the full legal name, expected graduation, GPA, or any personal contact details until the owner approves.
+## 1. Professional persona
 
-## 2. Persona and professional narrative
+Fadil is an Information Systems student interested in connecting business needs, people, and technology. His experience spans system and business analysis, digital project development, student-organization leadership, academic collaboration, technical practice, and digital media.
 
-Fadil is an Information Systems student interested in the intersection of business, people, and technology. He is more interested in understanding needs, structuring problems, designing system workflows, coordinating people, and translating ideas into practical digital solutions than presenting himself as a code-only developer.
+He is not presenting himself as a code-only developer or an experienced consultant. His developing professional strengths are understanding needs, organizing information, structuring workflows, collaborating with teams, and contributing to practical digital solutions.
 
-Personality traits to communicate through content:
+Personality to communicate naturally:
 - Collaborative and sociable.
-- Adaptable and comfortable working across different roles.
+- Adaptable across different responsibilities.
 - Enjoys organizing people, tasks, and ideas.
-- Interested in business context and how technology supports work.
-- Curious about systems and practical technical implementation.
+- Interested in the business context behind systems.
+- Willing to learn technical implementation and work with developers.
 
-These traits should appear naturally in the writing and project stories. Do not write exaggerated self-praise.
-
-## 3. Draft hero copy
+## 2. Approved hero copy
 
 **Eyebrow:** INFORMATION SYSTEMS · BUSINESS × SYSTEMS × TECHNOLOGY
 
-**Headline option A:** I connect business needs with thoughtful digital systems.
+**Headline:** “I connect business needs, people, and technology to shape thoughtful digital systems.”
 
-**Headline option B:** Turning complex needs into clearer digital solutions.
-
-**Supporting paragraph:** I’m an Information Systems student interested in understanding how people work, translating needs into structured requirements, and collaborating to shape practical digital solutions.
+**Supporting copy:** “I explore how people and organizations work, translate needs into structured requirements, and collaborate on practical digital solutions.”
 
 **Primary CTA:** Explore selected work  
 **Secondary CTA:** More about me
 
-## 4. Draft about copy
+## 3. About copy — recommended draft
 
-“I’m an Information Systems student at Universitas PGRI Madiun with an interest in the space between business and technology. I enjoy understanding problems, organizing ideas, and translating user or organizational needs into clear system requirements and workflows. Through academic projects, student organization leadership, internship experience, and technical labs, I’m developing a practical perspective on how digital solutions are planned, designed, and improved.”
+“I’m an Information Systems student at Universitas PGRI Madiun interested in the relationship between business, people, and technology. I enjoy understanding how people and organizations work, organizing ideas, and translating needs into clearer requirements and workflows. Through system-development projects, strategic analysis, academic collaboration, student-organization leadership, and digital media work, I’m building a practical perspective on how thoughtful digital solutions are planned and developed. I value collaboration, adaptability, and learning across disciplines.”
 
-Use this as a draft, not as a final verified statement. The owner may adjust the tone before publication.
+Use as a draft. The owner may adjust tone before public launch.
 
-## 5. Professional focus areas
+## 4. Capability groups and proficiency language
 
-Display as areas of interest and developing capabilities, not expert-level service claims.
+Use categories and evidence, not star ratings. Recommended labels: **Practiced**, **Project experience**, **Working knowledge**, and **Currently exploring**.
 
 ### Business & System Analysis
-- Understanding business and user needs.
-- Requirement exploration and documentation.
-- System workflow design.
+- Requirements exploration and problem framing.
+- Workflow and process analysis.
 - Use Case Diagram and Activity Diagram.
-- Business analysis frameworks: SWOT, Porter’s Five Forces, and Value Chain.
+- Module decomposition and role/access logic.
+- SWOT, Porter’s Five Forces, and Value Chain.
 
-### Project & Collaboration
-- Team coordination.
-- Work breakdown and task alignment.
+### Project Coordination & Leadership
+- Team coordination and task alignment.
 - Cross-team communication.
-- Organizational leadership.
+- Organizing people, activities, and project discussions.
+- Organizational leadership and community engagement.
 - Project documentation and progress tracking.
 
-### Digital Technology
+### Digital Product & Web Technology
 - Laravel and PHP fundamentals.
 - MariaDB / MySQL fundamentals.
-- WordPress configuration and hardening basics.
+- HTML, CSS, and Bootstrap from early web projects.
+- Astro and TypeScript as the current portfolio stack (current project learning/development).
 - Git and GitHub workflow.
-- Linux administration and security lab fundamentals.
-- Video editing and digital content collaboration.
+- WordPress configuration and security-header hardening.
 
-Use proficiency labels carefully: `Practiced`, `Working knowledge`, or `Currently exploring`. Do not use star ratings or labels such as Expert/Advanced unless supported by concrete evidence.
+### Technical Practice & Security
+- Kali Linux and Debian virtual machines.
+- VirtualBox networking and basic Linux administration.
+- SSH access and Linux user management.
+- GPG digital signatures.
+- Suricata network monitoring fundamentals.
 
-## 6. Featured projects
+### Creative & Digital Media
+- Video editing.
+- Promotional video production.
+- Poster/visual promotional design.
+- Digital content collaboration and media review.
 
-### Project 01 — MASIF Information System
+Do not label any of these as Expert or Advanced without substantial supporting evidence.
 
-**Category:** System Analysis & Development  
-**Status:** In progress / collaborative development (confirm current state before launch)  
-**Context:** Information system for HMPS MASIF, the Information Systems student association at Universitas PGRI Madiun.
+## 5. Primary projects — recommended Work entries
 
-**Draft overview:** A collaborative initiative to organize student association information and internal operations through a public website and an internal management system.
+### 5.1 MASIF Information System
 
-**Relevant scope discussed:** member data, organizational periods, role/access management, cadre development, PIK, activities, attendance, points, finance transparency, and audit log.
+- **Category:** Systems & Digital Products
+- **Status:** In progress / collaborative initiative (reconfirm before launch)
+- **Context:** Information system initiative for HMPS MASIF, the Information Systems student association at Universitas PGRI Madiun.
+- **Overview:** A collaborative initiative to organize public association information and internal organizational operations through a public-facing website and an internal management system.
+- **Fadil's role:** Requirements exploration and project coordination.
+- **Owner-confirmed/reported contributions:** Explored requirements and organizational business rules; helped define modules, workflows, and access logic; coordinated scope alignment across collaborating teams.
+- **Scope discussed:** member data, organizational periods, roles/access, cadre development, PIK, activities, attendance, points, finance transparency, and audit log.
+- **Technology notes:** Laravel/PHP/database are part of the broader project stack. Filament was considered/planned for the internal panel. Do not claim all modules or technologies are fully implemented by Fadil personally.
+- **Evidence to collect:** approved diagrams, non-sensitive UI screenshots, workflow diagrams, and a clear team-vs-personal-contribution note.
 
-**Fadil’s contribution to describe:** requirement exploration, business rules and access logic discussions, module decomposition, system workflow discussions, coordination between teams, and alignment of the internal system scope with the public website.
+### 5.2 Monitoring Hasil Tani
 
-**Technology notes:** Laravel and database are part of the project direction. Filament was considered/planned for the internal panel. Do not state that every technology or module is fully implemented unless confirmed.
+- **Category:** Systems & Digital Products; Academic Collaboration (supporting context, not a separate project).
+- **Status:** Prototype / active development (reconfirm before launch).
+- **Context:** Application concept for CDK Wilayah Madiun to organize farmer harvest reports and support agricultural extension officers in monitoring the information.
+- **Overview:** A reporting workflow designed to move structured farmer reports from WhatsApp into a database and a dashboard for extension officers, with a downstream relationship to SIMLUH. The portfolio-facing project is presented as the Monitoring Hasil Tani website.
+- **Fadil's role:** Workflow Analysis & Application Development Contributor. This was collaborative work; do not imply sole development or project leadership.
+- **Academic collaboration context:** The owner confirms that the application-development contribution associated with the ICETECH 2026 academic work is the development of this Monitoring Hasil Tani website. The official ICETECH 2026 rundown lists the work under the exact title “Requirements Analysis for the Development of a Digital Forest Monitoring Application” and includes Fadillah Fradika Putra among five listed authors for Room 6 on 22 October 2026. Preserve the academic title exactly when referencing the conference listing, but connect it to the Monitoring Hasil Tani project based on the owner's direct confirmation.
+- **Important content rule:** Treat Monitoring Hasil Tani and this ICETECH academic contribution as ONE portfolio project. Do not create a separate “Digital Forest Monitoring Application” project card, duplicate case study, or double-count the same development contribution. The ICETECH item may appear as a compact “Academic collaboration” note, citation, or evidence block inside the Monitoring Hasil Tani case study and/or its metadata.
+- **Known local development environment:** Laravel 12, PHP, MariaDB, Node.js, and Composer. These are known from the local development environment; display only the technologies that match the actual contribution and can be explained.
+- **Accuracy notes:** Do not claim WhatsApp ingestion, SIMLUH integration, or live deployment is complete unless evidence confirms it. n8n was considered for future automation but is not an implemented tool based on the latest known information. Do not claim a published journal/proceedings paper, award, personally delivered conference presentation, or measurable impact unless verified.
+- **Evidence to collect:** application screenshots, workflow diagram, sanitized schema, specific modules/features developed, tools used, an abstract/paper copy if available, and the actual conference/presentation/publication outcome.
 
-**Proof to collect:** approved use case/activity diagrams, selected workflow diagrams, non-sensitive interface screenshots, GitHub repository link if public, and a clear division of team vs personal contribution.
+### 5.3 Desa Kwangsen: Strategic & Value Chain Analysis
 
-### Project 02 — Monitoring Hasil Tani
+- **Category:** Business & Strategic Analysis
+- **Status:** Academic analysis / coursework
+- **Scope:** Whole Desa Kwangsen. The Value Chain covers the village as a whole, not only the angkringan business.
+- **Methods:** SWOT, Porter’s Five Forces, and Value Chain.
+- **Fadil's role:** Business analysis and strategic analysis.
+- **Contribution:** Organized available context, identified internal/external factors, applied business-analysis frameworks, and developed the interpretation.
+- **Accuracy note:** Do not imply a full field audit or extensive interviews took place unless verified. Describe conclusions as based on available information and assignment scope.
+- **Evidence to collect:** approved diagrams, excerpts, and concise methodology summary.
 
-**Category:** Digital Product / System Development  
-**Status:** Prototype or active development (confirm current state before launch).  
-**Context:** Application concept for CDK Wilayah Madiun to organize farmer harvest reports and help agricultural extension officers monitor the information.
+## 6. Supporting technical and creative work
 
-**Draft overview:** A reporting and monitoring workflow designed to move structured farmer reports from WhatsApp into a database and a dashboard for extension officers, with a downstream relationship to SIMLUH.
+### 6.1 Linux & Security Practice Labs (KSI)
 
-**Known stack/environment:** Laravel 12, PHP, MariaDB, Node.js, and Composer in local development.
+- **Category:** Technical Practice & Security
+- **Status:** Academic practical exercises.
+- **Topics:** Kali Linux and Debian VMs, VirtualBox networking, SSH, Linux user management, GPG digital signatures, and Suricata network monitoring.
+- **Positioning:** Hands-on technical learning and security/system-administration fundamentals, not professional penetration testing or production security operations.
+- **Evidence:** sanitized terminal screenshots, lab topology, and concise objective/result descriptions.
 
-**Fadil’s contribution to describe:** workflow analysis, data/reporting flow design, application development and configuration as actually performed, and coordination of system requirements.
+### 6.2 WordPress Website Hardening
 
-**Important accuracy note:** Do not claim the WhatsApp integration, SIMLUH integration, or live deployment is complete unless evidence confirms it. n8n was considered for future automation but was not installed at the time of the prior discussion; do not list it as an implemented tool.
+- **Category:** Technical Practice & Security
+- **Status:** Applied configuration work; reconfirm current state.
+- **Scope:** WordPress security headers including X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and later HSTS, using a custom plugin named “MASIF Security Headers”.
+- **Positioning:** Small applied website-security configuration project, not a complete security audit or certification.
+- **Evidence:** sanitized configuration screenshots and header test output if available.
 
-**Proof to collect:** screenshots of actual application, workflow diagram, sanitized database/schema illustration, and a brief explanation of the reporting process.
+### 6.3 Irawan Gym — Promotional Digital Media
 
-### Project 03 — Desa Kwangsen: Strategic & Value Chain Analysis
+- **Category:** Creative & Digital Media
+- **Status:** Completed creative deliverables (owner-confirmed; confirm public display permission)
+- **Deliverables:** Promotional cinematic video and promotional poster. The owner's earlier public portfolio repository includes assets labeled “tamnel cinem web.png” and “tamnel poster web.png”; the owner confirms both are his work.
+- **Role:** Video editing/production and poster design (use only the tasks the owner confirms were personally performed; currently owner confirms both works are his).
+- **Evidence:** original video or approved public link, original poster image, and a short project context.
+- **Privacy/permission:** Confirm that Irawan Gym's name and assets can be displayed publicly.
 
-**Category:** Business & Strategic Analysis  
-**Status:** Academic analysis / coursework.  
-**Context:** Strategic analysis of Desa Kwangsen, covering village-level potential and challenges.
+### 6.4 Yuk Travel — Early Website Prototype
 
-**Methods discussed:** SWOT, Porter’s Five Forces, and Value Chain.
+- **Category:** Early Web Experiment / Digital Product
+- **Status:** Prototype / learning project
+- **Overview:** An early static travel-themed website prototype with sections for services such as tickets, accommodation, promotions, and contact.
+- **Technology evidence:** Public repository source uses HTML and Bootstrap 5.3.2, with local CSS and image assets.
+- **Role:** Website prototype creator (owner-confirmed).
+- **Positioning:** Early learning project that demonstrates the beginning of web development practice, not a production booking platform.
+- **Evidence:** repository link and selected screenshots. Do not show made-up booking functionality or business outcomes.
 
-**Important scope note:** The Value Chain scope is the whole Desa Kwangsen, not only the angkringan business. The angkringan is a specific local economic example discussed in the Porter analysis.
+## 7. Experience, leadership, and initiatives
 
-**Fadil’s contribution to describe:** gathering and structuring available contextual information, identifying internal/external factors, applying the analysis frameworks, and writing the interpretation.
+### 7.1 HMPS MASIF — Ketua Umum
 
-**Accuracy note:** Avoid implying that a full field audit or comprehensive interviews took place unless verified. Use phrases such as “based on the available information and assignment scope” where appropriate.
+- **Role:** Ketua Umum / General Chair.
+- **Period:** Exact start/end dates need confirmation.
+- **Description:** Leads and coordinates the Information Systems student association, aligns division activities, supports event planning, and helps connect organizational needs with digital-system development.
+- **Public corroboration:** UNIPMA news dated 3 November 2026 identifies Fadillah Fradika Putra as Ketua MASIF.
+- **Public confidentiality:** Do not expose internal financial data, member data, or private organizational records.
 
-**Proof to collect:** final approved diagrams, selected analysis excerpts, and a clear methodology summary.
+### 7.2 Traditional Games Festival — Community Engagement
 
-## 7. Supporting technical work
+- **Parent organization:** HMPS MASIF / Universitas PGRI Madiun community-service initiative.
+- **Event date/location:** 14–15 October 2026, Pangongangan, Madiun City.
+- **Fadil's documented role:** The official UNIPMA news names him among the students who led the practical game sessions and quotes him in his capacity as MASIF Chairperson.
+- **Description:** A community-engagement activity introducing traditional games and their cultural/community values to local children and residents.
+- **Positioning:** Leadership and community engagement; do not imply he was the sole organizer or sole facilitator.
 
-### Linux & Security Practice Labs (KSI)
+### 7.3 MBKM Mandiri — Pandawa Digital Media / Lesgow Madiun
 
-**Category:** Technical Labs / Cybersecurity Fundamentals  
-**Status:** Academic practical exercises; some work may still be ongoing.  
-**Topics practiced:** Kali Linux and Debian virtual machines, VirtualBox networking, SSH access, Linux user management, GPG digital signatures, and Suricata network monitoring.
+- **Role context:** Started with the System team and later contributed to the Content team.
+- **Activities:** Local-business/event media review, barter-content collaboration, and video editing.
+- **Period:** Confirm before publication.
+- **Do not invent:** campaign reach, views, clients, conversion, or business outcomes.
 
-**Positioning:** Demonstrates hands-on technical learning and an understanding of system administration/security fundamentals. Do not describe these as professional penetration testing or production security operations.
+### 7.4 P2MW — BOXRUN
 
-**Proof to collect:** selected terminal screenshots with sensitive data removed, a simple lab topology, and concise descriptions of the objective and result.
+- **Category:** Student entrepreneurship initiative.
+- **Concept:** Sports initiative combining boxing and running.
+- **Last known progress:** Passed internal review stage 1 according to the owner's prior account; reconfirm latest status before publication.
+- **Positioning:** Early-stage entrepreneurial initiative, not a fully launched business unless confirmed.
 
-### WordPress Website Hardening
+## 8. Content hierarchy and curation
 
-**Category:** Website Security / WordPress  
-**Status:** Implementation work (confirm current live state).  
-**Scope discussed:** WordPress security headers including X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and later HSTS, using a custom plugin named “MASIF Security Headers”.
+### Home page
 
-**Positioning:** A small applied website security configuration project. Do not claim a full security audit or complete security certification.
-
-**Proof to collect:** sanitized configuration screenshots, header test output if available, and a short explanation of the headers.
-
-## 8. Experience and initiatives
-
-### HMPS MASIF — Ketua Umum
-
-**Role:** General Chair / Ketua Umum.  
-**Period:** Confirm exact dates before display.
-
-**Draft description:** Leading and coordinating a student organization, aligning division activities, supporting event planning, and helping connect organizational needs with digital system development.
-
-Focus on leadership, communication, team coordination, event organization, and project alignment. Do not publish internal financial details or confidential member information.
-
-### MBKM Mandiri — Pandawa Digital Media / Lesgow Madiun
-
-**Role context:** Started in the System team and later contributed to the Content team.  
-**Period:** Confirm exact dates before display.
-
-**Draft description:** Contributed to digital media activities related to local businesses and events, including media review/barter-content activities and video editing.
-
-Do not invent campaign metrics, client outcomes, or performance results.
-
-### P2MW — BOXRUN
-
-**Category:** Student Entrepreneurship Initiative.  
-**Concept:** Combines boxing and running into a sports-oriented initiative.  
-**Progress:** Passed the first internal review stage (confirm latest progress before publication).
-
-Describe it as an entrepreneurial initiative and early-stage development, not as a launched business or nationally funded program unless confirmed.
-
-## 9. Proposed project categories and ordering
-
-Featured on homepage:
+Show no more than 3–4 selected work items. Suggested priority:
 1. MASIF Information System.
-2. Monitoring Hasil Tani.
+2. Monitoring Hasil Tani (including the associated ICETECH 2026 academic-collaboration context as part of the same project).
 3. Desa Kwangsen Strategic & Value Chain Analysis.
 
-Supporting work:
-4. Linux & Security Practice Labs.
-5. WordPress Website Hardening.
+Do not show Digital Forest Monitoring as a separate project. The owner has confirmed that the application-development contribution associated with the ICETECH listing is the Monitoring Hasil Tani website. If a fourth card is genuinely needed and supported by evidence, consider WordPress Website Hardening; otherwise, three featured projects are sufficient. Add a small experience/academic highlight for MASIF leadership and the Traditional Games Festival.
 
-Experience/initiatives:
-6. Pandawa Digital Media / Lesgow Madiun.
-7. HMPS MASIF leadership.
-8. P2MW BOXRUN.
+### Work index
 
-The exact ordering may change after the owner reviews project maturity and available visual proof.
+Include all the entries above with clear filters or grouped categories. Supporting work should not compete visually with the strongest case studies.
 
-## 10. Suggested Markdown frontmatter example
+### Experience page
 
-```yaml
+Use sections: Leadership & Community; Professional & Organizational Experience; Academic Collaboration & Research.
+
+Keep technical labs in Work or a dedicated “Practice” category rather than making them look like paid employment.
+
+## 9. Approved public-source references
+
+- UNIPMA news (3 November 2026), “Masif UNIPMA Edukasi Warga Lewat Praktik Permainan Tradisional, Upaya Nyata Lestarikan Budaya”: https://unipma.ac.id/berita/1496/masif-unipma-edukasi-warga-lewat-praktik-permainan-tradisional-upaya-nyata-lestarikan-budaya
+- ICETECH 2026 rundown (22 October 2026), Room 6: https://icetech.unipma.ac.id/index.php/icetech2026/index/pages/view/rundown
+- Owner's public Myporto repository and Irawan Gym visual assets: https://github.com/padillajaa/Myporto
+- Owner's public Yuk Travel prototype repository: https://github.com/padillajaa/pesantravel.github.io
+
+## 10. Pre-publication checklist
+
+- [ ] Confirm exact periods for HMPS MASIF and MBKM.
+- [ ] Confirm the current status of MASIF and Monitoring Hasil Tani.
+- [ ] Confirm the latest status of BOXRUN.
+- [ ] Confirm the detailed development tasks and technologies used on Digital Forest Monitoring.
+- [ ] Confirm whether the ICETECH work was presented and/or later published; current public evidence supports the program listing and author list only.
+- [ ] Confirm public permission for Irawan Gym brand, video, and poster assets.
+- [ ] Confirm whether Yuk Travel preview can be shown publicly.
+- [ ] Gather original screenshots, diagrams, approved event photos, the video, and poster assets.
+- [ ] Confirm public email, LinkedIn, and CV links.
+- [ ] Check all project statuses and descriptions one final time before deployment.
+
 ---
-title: "MASIF Information System"
-description: "A collaborative information system initiative for student organization operations."
-category: "System Analysis & Development"
-status: "In Progress"
-year: 2026
-role: "Requirements Exploration & Project Coordination"
-featured: true
-coverImage: "/images/projects/masif-cover.webp"
-technologies:
-  - name: "Laravel"
-    usage: "Project stack"
-  - name: "Filament"
-    usage: "Planned for internal panel"
-contributions:
-  - "Explored requirements and organizational business rules."
-  - "Helped define modules, workflows, and access logic."
-  - "Aligned scope across collaborating teams."
----
 
-## Overview
-...
-```
+## Source and attribution note
 
-Only include `year`, `coverImage`, links, metrics, and tools when verified. The example is a template, not a fully verified project record.
-
-## 11. Missing details checklist
-
-Before public launch, confirm:
-- Display name: Fadil Fradika or full name.
-- Exact study status and preferred education wording.
-- Public email.
-- LinkedIn URL.
-- GitHub URL and repositories safe to show.
-- Profile photo choice.
-- Periods for HMPS and MBKM.
-- Current status of MASIF and Monitoring Hasil Tani.
-- Final list of implemented vs planned technologies.
-- Real screenshots and diagrams that may be published.
-- Whether project names and organization details can be shown publicly.
+Some details in this specification are based on public university/conference pages and public GitHub repositories; personal contribution statements are based on the owner's direct confirmation. Public sources establish that a name or artifact is listed publicly, but they do not by themselves prove every individual contribution, outcome, or publication status. Use the owner-confirmed details only within the scope stated above.

@@ -1,12 +1,11 @@
-// Experience and leadership data
-// TODO: Owner to confirm exact dates/periods before publication
-// All periods marked as null until confirmed
+// Experience, leadership, and community engagement data
+// TODO: Owner to confirm exact start/end periods for HMPS MASIF, MBKM, and BOXRUN before publication
 
 export interface ExperienceEntry {
   id: string;
   title: string;
   organization: string;
-  type: 'leadership' | 'internship' | 'initiative';
+  type: 'leadership' | 'community' | 'internship' | 'initiative';
   period: string | null; // null = TODO: owner confirmation required
   location?: string;
   draftDescription: string;
@@ -20,16 +19,31 @@ export const experience: ExperienceEntry[] = [
     title: 'General Chair (Ketua Umum)',
     organization: 'HMPS MASIF',
     type: 'leadership',
-    period: null, // TODO: Owner to confirm exact period
+    period: null, // TODO: Owner to confirm exact start/end dates
     location: 'Universitas PGRI Madiun',
     draftDescription:
-      'Leading and coordinating a student organization, aligning division activities, supporting event planning, and helping connect organizational needs with digital system development.',
+      'Leads and coordinates the Information Systems student association, aligns division activities, supports event planning, and helps connect organizational needs with digital-system development.',
     highlights: [
-      'Leading and coordinating a student organization.',
-      'Aligning division activities and supporting event planning.',
-      'Connecting organizational needs with digital system development.',
+      'Leads and coordinates the Information Systems student association.',
+      'Aligns division activities and supports event planning.',
+      'Connects organizational needs with digital-system development.',
     ],
     status: 'draft',
+  },
+  {
+    id: 'traditional-games-festival',
+    title: 'MASIF Chairperson & Session Facilitator',
+    organization: 'Festival Permainan Tradisional (HMPS MASIF / UNIPMA)',
+    type: 'community',
+    period: '14–15 October 2026',
+    location: 'Pangongangan, Madiun City',
+    draftDescription:
+      'Community-engagement initiative introducing traditional games and their cultural values to local children and residents. Led practical game sessions alongside fellow students and was quoted in official UNIPMA coverage.',
+    highlights: [
+      'Led practical traditional game sessions with local children and residents.',
+      'Represented HMPS MASIF as Chairperson in community-service outreach.',
+    ],
+    status: 'confirmed',
   },
   {
     id: 'mbkm-pandawa',
@@ -39,7 +53,7 @@ export const experience: ExperienceEntry[] = [
     period: null, // TODO: Owner to confirm exact period
     location: 'Madiun',
     draftDescription:
-      'Contributed to digital media activities related to local businesses and events, including media review/barter-content activities and video editing. Started in the System team and later contributed to the Content team.',
+      'Contributed to digital media activities related to local businesses and events, including media review/barter-content collaboration and video editing. Started in the System team and later contributed to the Content team.',
     highlights: [
       'Contributed to digital media content for local businesses and events.',
       'Video editing and digital content work.',
@@ -54,7 +68,7 @@ export const experience: ExperienceEntry[] = [
     type: 'initiative',
     period: null, // TODO: Owner to confirm period and latest status
     draftDescription:
-      'An entrepreneurial initiative combining boxing and running into a sports-oriented concept. Passed the first internal review stage.',
+      'An early-stage student entrepreneurship initiative combining boxing and running into a sports-oriented concept. Passed the first internal review stage.',
     highlights: [
       'Student entrepreneurship initiative combining boxing and running.',
       'Early-stage concept development.',

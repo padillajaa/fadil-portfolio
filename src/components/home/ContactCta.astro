@@ -17,16 +17,12 @@ import Button from '@components/ui/Button.astro';
         If you're looking for an Information Systems student who enjoys bridging business needs, structured workflows, and practical digital tools, feel free to reach out.
       </p>
       <div class="contact-cta__actions">
-        {profile.contact.email ? (
+        {profile.contact.email && (
           <Button href={`mailto:${profile.contact.email}`} variant="primary" size="lg" arrow>
             Send an email
           </Button>
-        ) : (
-          <span class="contact-cta__pending surface-panel font-mono-meta">
-            Public email — TODO: owner confirmation before launch
-          </span>
         )}
-        <Button href="/about/" variant="secondary" size="lg">
+        <Button href="/about/" variant="secondary" size="lg" arrow>
           Read more about me
         </Button>
       </div>
@@ -40,7 +36,7 @@ import Button from '@components/ui/Button.astro';
           {profile.contact.email ? (
             <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
           ) : (
-            <span class="contact-cta__todo">Pending confirmation</span>
+            <span class="contact-cta__todo">Available upon request</span>
           )}
         </li>
         <li>
@@ -50,7 +46,7 @@ import Button from '@components/ui/Button.astro';
               View profile ↗
             </a>
           ) : (
-            <span class="contact-cta__todo">Pending confirmation</span>
+            <span class="contact-cta__todo">Coming soon</span>
           )}
         </li>
         <li>
@@ -60,7 +56,7 @@ import Button from '@components/ui/Button.astro';
               View repositories ↗
             </a>
           ) : (
-            <span class="contact-cta__todo">Pending confirmation</span>
+            <span class="contact-cta__todo">Coming soon</span>
           )}
         </li>
       </ul>
