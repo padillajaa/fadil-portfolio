@@ -1,0 +1,319 @@
+---
+import { profile } from '@data/profile';
+import Button from '@components/ui/Button.astro';
+
+const pillars = [
+  {
+    id: 'people',
+    index: '01',
+    title: 'People',
+    detail: 'Stakeholders, workflows, and team coordination.',
+  },
+  {
+    id: 'business',
+    index: '02',
+    title: 'Business Needs',
+    detail: 'Problem framing, requirements, and strategic analysis.',
+  },
+  {
+    id: 'technology',
+    index: '03',
+    title: 'Digital Systems',
+    detail: 'Structured data flows, practical tools, and iteration.',
+  },
+];
+---
+
+<section class="hero container-editorial">
+  <div class="grid-editorial hero__grid">
+    <!-- Left Asymmetric Column: Editorial Typography & CTAs -->
+    <div class="hero__content">
+      <p class="type-index hero__eyebrow hero-stagger" style="--stagger: 0">
+        {profile.eyebrow}
+      </p>
+
+      <h1 class="type-display hero__headline hero-stagger" style="--stagger: 1">
+        {profile.headline}
+      </h1>
+
+      <p class="type-lead hero__lead hero-stagger" style="--stagger: 2">
+        {profile.supportingStatement}
+      </p>
+
+      <div class="hero__actions hero-stagger" style="--stagger: 3">
+        <Button href={profile.primaryCta.href} variant="primary" size="lg" arrow>
+          {profile.primaryCta.label}
+        </Button>
+        <Button href={profile.secondaryCta.href} variant="secondary" size="lg">
+          {profile.secondaryCta.label}
+        </Button>
+      </div>
+    </div>
+
+    <!-- Right Asymmetric Column: Interactive Systems Field Diagram -->
+    <aside
+      class="hero__diagram surface-panel hero-stagger"
+      style="--stagger: 2"
+      aria-label="Systems thinking model: connecting people, business needs, and digital systems"
+      data-hero-diagram
+    >
+      <div class="diagram__header">
+        <span class="type-index">SYSTEMS MODEL</span>
+        <span class="font-mono-meta diagram__coord">B × S × T</span>
+      </div>
+
+      <div class="diagram__canvas">
+        <svg
+          class="diagram__lines"
+          viewBox="0 0 320 180"
+          fill="none"
+          aria-hidden="true"
+        >
+          <!-- Hairline connection triangle -->
+          <line x1="64" y1="42" x2="256" y2="42" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="64" y1="42" x2="160" y2="142" stroke="var(--color-line)" stroke-width="1" />
+          <line x1="256" y1="42" x2="160" y2="142" stroke="var(--color-line)" stroke-width="1" />
+          <!-- Center nexus -->
+          <circle cx="160" cy="76" r="18" stroke="var(--color-line)" stroke-width="1" />
+          <circle cx="160" cy="76" r="4" fill="var(--color-accent)" />
+        </svg>
+
+        <div class="diagram__nodes" role="group" aria-label="Interactive model pillars">
+          {pillars.map((pillar, i) => (
+            <button
+              type="button"
+              class:list={['diagram__node', i === 0 && 'is-active']}
+              data-pillar-btn={pillar.id}
+              data-pillar-title={pillar.title}
+              data-pillar-detail={pillar.detail}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <span class="diagram__node-idx">{pillar.index}</span>
+              <span class="diagram__node-label">{pillar.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="diagram__readout" aria-live="polite">
+        <span class="type-index diagram__readout-label" data-pillar-readout-title>
+          {pillars[0].title}
+        </span>
+        <p class="type-sm diagram__readout-text" data-pillar-readout-detail>
+          {pillars[0].detail}
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .hero__grid {
+    align-items: start;
+    row-gap: 2.5rem;
+  }
+
+  .hero__content {
+    grid-column: 1 / -1;
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 1.25rem;
+    color: var(--color-accent);
+  }
+
+  .hero__headline {
+    margin: 0 0 1.5rem;
+    max-width: 19ch;
+  }
+
+  .hero__lead {
+    margin: 0 0 2rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* Interactive Systems Diagram */
+  .hero__diagram {
+    grid-column: 1 / -1;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .diagram__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .diagram__coord {
+    color: var(--color-muted);
+  }
+
+  .diagram__canvas {
+    position: relative;
+    min-height: 11.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 0.25rem;
+  }
+
+  .diagram__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .diagram__nodes {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 1rem;
+  }
+
+  .diagram__node {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    background-color: var(--color-canvas);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .diagram__node:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 10.5rem;
+  }
+
+  .diagram__node:hover {
+    border-color: var(--color-ink);
+    transform: translateY(-1px);
+  }
+
+  .diagram__node.is-active {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  .diagram__node-idx {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+  }
+
+  .diagram__node.is-active .diagram__node-idx {
+    color: var(--color-accent);
+  }
+
+  .diagram__node-label {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .diagram__readout {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-line-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .diagram__readout-label {
+    color: var(--color-accent);
+  }
+
+  .diagram__readout-text {
+    margin: 0;
+    color: var(--color-ink-secondary);
+  }
+
+  /* Staggered entrance animation */
+  .hero-stagger {
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--stagger, 0) * 75ms);
+  }
+
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid {
+      align-items: end;
+    }
+
+    .hero__content {
+      grid-column: 1 / span 7;
+    }
+
+    .hero__diagram {
+      grid-column: 8 / span 5;
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  function initHeroDiagram() {
+    const diagram = document.querySelector<HTMLElement>('[data-hero-diagram]');
+    if (!diagram || diagram.dataset.bound === 'true') return;
+    diagram.dataset.bound = 'true';
+
+    const buttons = diagram.querySelectorAll<HTMLButtonElement>('[data-pillar-btn]');
+    const titleEl = diagram.querySelector<HTMLElement>('[data-pillar-readout-title]');
+    const detailEl = diagram.querySelector<HTMLElement>('[data-pillar-readout-detail]');
+
+    const activate = (btn: HTMLButtonElement) => {
+      buttons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      if (titleEl) titleEl.textContent = btn.dataset.pillarTitle ?? '';
+      if (detailEl) detailEl.textContent = btn.dataset.pillarDetail ?? '';
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => activate(btn));
+      btn.addEventListener('mouseenter', () => activate(btn));
+    });
+  }
+
+  initHeroDiagram();
+  document.addEventListener('astro:page-load', initHeroDiagram);
+</script>

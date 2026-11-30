@@ -1,0 +1,154 @@
+---
+import { profile } from '@data/profile';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+---
+
+<section class="contact-cta container-editorial" data-reveal>
+  <SectionHeading
+    index="05"
+    label="CONNECT"
+    title="Open to internships, collaborative projects, and learning opportunities"
+  />
+
+  <div class="grid-editorial contact-cta__grid">
+    <div class="contact-cta__statement">
+      <p class="type-lead">
+        If you're looking for an Information Systems student who enjoys bridging business needs, structured workflows, and practical digital tools, feel free to reach out.
+      </p>
+      <div class="contact-cta__actions">
+        {profile.contact.email ? (
+          <Button href={`mailto:${profile.contact.email}`} variant="primary" size="lg" arrow>
+            Send an email
+          </Button>
+        ) : (
+          <span class="contact-cta__pending surface-panel font-mono-meta">
+            Public email — TODO: owner confirmation before launch
+          </span>
+        )}
+        <Button href="/about/" variant="secondary" size="lg">
+          Read more about me
+        </Button>
+      </div>
+    </div>
+
+    <aside class="contact-cta__links surface-panel">
+      <span class="type-index">CHANNELS</span>
+      <ul class="contact-cta__list">
+        <li>
+          <span class="font-mono-meta contact-cta__label">Email</span>
+          {profile.contact.email ? (
+            <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+          ) : (
+            <span class="contact-cta__todo">Pending confirmation</span>
+          )}
+        </li>
+        <li>
+          <span class="font-mono-meta contact-cta__label">LinkedIn</span>
+          {profile.contact.linkedin ? (
+            <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer">
+              View profile ↗
+            </a>
+          ) : (
+            <span class="contact-cta__todo">Pending confirmation</span>
+          )}
+        </li>
+        <li>
+          <span class="font-mono-meta contact-cta__label">GitHub</span>
+          {profile.contact.github ? (
+            <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">
+              View repositories ↗
+            </a>
+          ) : (
+            <span class="contact-cta__todo">Pending confirmation</span>
+          )}
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    padding-top: var(--section-space);
+  }
+
+  .contact-cta__grid {
+    margin-top: 2rem;
+    row-gap: 2rem;
+  }
+
+  .contact-cta__statement {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contact-cta__statement p {
+    margin: 0;
+  }
+
+  .contact-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .contact-cta__pending {
+    padding: 0.75rem 1rem;
+    color: var(--color-muted);
+  }
+
+  .contact-cta__links {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-cta__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-cta__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .contact-cta__list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .contact-cta__label {
+    color: var(--color-muted);
+  }
+
+  .contact-cta__todo {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-cta__statement {
+      grid-column: 1 / span 7;
+    }
+
+    .contact-cta__links {
+      grid-column: 9 / span 4;
+    }
+  }
+</style>

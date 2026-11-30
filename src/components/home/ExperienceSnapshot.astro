@@ -1,0 +1,125 @@
+---
+import { experience } from '@data/experience';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import StatusBadge from '@components/ui/StatusBadge.astro';
+import Button from '@components/ui/Button.astro';
+
+const typeLabels = {
+  leadership: 'Organization',
+  internship: 'Internship',
+  initiative: 'Initiative',
+} as const;
+---
+
+<section class="exp-snap container-editorial" data-reveal>
+  <SectionHeading
+    index="04"
+    label="EXPERIENCE & LEADERSHIP"
+    title="Organizations, internships, and early-stage initiatives"
+    subtitle="Practical experience collaborating across teams, organizing people, and supporting digital activities."
+  />
+
+  <div class="exp-snap__list">
+    {experience.map((item) => (
+      <article class="exp-snap__row">
+        <div class="exp-snap__meta">
+          <span class="type-index">{typeLabels[item.type]}</span>
+          <p class="font-mono-meta exp-snap__period">
+            {item.period ?? 'Period: TODO (owner confirmation)'}
+          </p>
+          {item.status === 'draft' && <StatusBadge status="Draft" size="sm" />}
+        </div>
+
+        <div class="exp-snap__content">
+          <div class="exp-snap__header">
+            <h3 class="type-h3 exp-snap__org">{item.organization}</h3>
+            <p class="exp-snap__role">{item.title}</p>
+          </div>
+          <p class="type-body exp-snap__desc">{item.draftDescription}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="exp-snap__more">
+    <Button href="/experience/" variant="secondary" arrow>
+      View full experience timeline
+    </Button>
+  </div>
+</section>
+
+<style>
+  .exp-snap {
+    padding-top: var(--section-space);
+  }
+
+  .exp-snap__list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-snap__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .exp-snap__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .exp-snap__period {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .exp-snap__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .exp-snap__org {
+    margin: 0;
+  }
+
+  .exp-snap__role {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+  }
+
+  .exp-snap__desc {
+    margin: 0;
+  }
+
+  .exp-snap__more {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (min-width: 1024px) {
+    .exp-snap__row {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gutter);
+    }
+
+    .exp-snap__meta {
+      grid-column: 1 / span 4;
+    }
+
+    .exp-snap__content {
+      grid-column: 5 / span 8;
+    }
+  }
+</style>

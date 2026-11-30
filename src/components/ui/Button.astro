@@ -1,0 +1,147 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  ariaLabel?: string;
+  disabled?: boolean;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  arrow = false,
+  type = 'button',
+  class: className = '',
+  ariaLabel,
+  disabled = false,
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={!href ? type : undefined}
+  disabled={!href ? disabled : undefined}
+  aria-label={ariaLabel}
+  class:list={['ui-btn', `ui-btn--${variant}`, `ui-btn--${size}`, className]}
+>
+  <span class="ui-btn__label"><slot /></span>
+  {arrow && (
+    <svg
+      class="ui-btn__arrow"
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )}
+</Tag>
+
+<style>
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .ui-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .ui-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Sizes */
+  .ui-btn--sm {
+    min-height: 2.25rem;
+    padding: 0.5rem 0.9rem;
+    font-size: var(--text-sm);
+  }
+
+  .ui-btn--md {
+    min-height: 2.75rem;
+    padding: 0.72rem 1.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .ui-btn--lg {
+    min-height: 3.125rem;
+    padding: 0.85rem 1.5rem;
+    font-size: var(--text-body);
+  }
+
+  /* Variants */
+  .ui-btn--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    border-color: var(--color-accent);
+  }
+
+  .ui-btn--primary:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .ui-btn--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    border-color: var(--color-line);
+  }
+
+  .ui-btn--secondary:hover:not(:disabled) {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-ink);
+  }
+
+  .ui-btn--ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border-color: transparent;
+    padding-inline: 0.35rem;
+  }
+
+  .ui-btn--ghost:hover:not(:disabled) {
+    color: var(--color-accent);
+  }
+
+  /* Arrow motion */
+  .ui-btn__arrow {
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .ui-btn:hover:not(:disabled) .ui-btn__arrow {
+    transform: translateX(3px);
+  }
+</style>

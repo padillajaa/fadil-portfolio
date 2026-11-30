@@ -1,0 +1,289 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+import StatusBadge from '@components/ui/StatusBadge.astro';
+import ProcessStrip from '@components/ui/ProcessStrip.astro';
+
+const colorSwatches = [
+  { name: 'Canvas', token: '--color-canvas', hexLight: '#F4F2ED', hexDark: '#111318' },
+  { name: 'Surface', token: '--color-surface', hexLight: '#FBFAF7', hexDark: '#191D25' },
+  { name: 'Ink', token: '--color-ink', hexLight: '#17191D', hexDark: '#F2F1ED' },
+  { name: 'Muted', token: '--color-muted', hexLight: '#5C6069', hexDark: '#A1A6B0' },
+  { name: 'Line', token: '--color-line', hexLight: '#DAD8D1', hexDark: '#303541' },
+  { name: 'Accent', token: '--color-accent', hexLight: '#315BDB', hexDark: '#8EA5FF' },
+  { name: 'Accent Soft', token: '--color-accent-soft', hexLight: '#E5EBFF', hexDark: '#202A49' },
+  { name: 'Success', token: '--color-success', hexLight: '#2B694E', hexDark: '#5EB58E' },
+];
+---
+
+<PageLayout
+  title="Design Foundation Specimen — Fadil Fradika"
+  description="Phase 1 Design System foundation: color tokens, typography scale, editorial grid, navigation, and reusable UI primitives."
+  noindex={true}
+>
+  <section class="specimen-hero container-editorial">
+    <div class="specimen-hero__meta">
+      <span class="type-index">PHASE 01 / DESIGN FOUNDATION SPECIMEN</span>
+      <StatusBadge status="In Progress" size="sm" />
+    </div>
+    <h1 class="type-display specimen-hero__title">
+      Quietly Futuristic Editorial
+    </h1>
+    <p class="type-lead">
+      A personal field journal for business, systems, and digital work. This temporary specimen validates color tokens, typography, responsive grids, navigation, theme switching, and reusable primitives before Phase 2 homepage assembly.
+    </p>
+  </section>
+
+  <!-- 01 / Color Tokens -->
+  <section class="specimen-section container-editorial">
+    <SectionHeading
+      index="01"
+      label="COLOR TOKENS"
+      title="Warm off-white canvas, cobalt accent, authored dark mode"
+      subtitle="Semantic CSS custom properties ensure consistent contrast across light and dark themes."
+    />
+
+    <div class="swatch-grid">
+      {colorSwatches.map((swatch) => (
+        <div class="swatch-card surface-panel">
+          <div
+            class="swatch-card__chip"
+            style={`background-color: var(${swatch.token});`}
+            aria-hidden="true"
+          ></div>
+          <div class="swatch-card__info">
+            <p class="swatch-card__name">{swatch.name}</p>
+            <code class="font-mono-meta swatch-card__token">{swatch.token}</code>
+            <p class="font-mono-meta swatch-card__hex">
+              L: {swatch.hexLight} · D: {swatch.hexDark}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 / Typography System -->
+  <section class="specimen-section container-editorial">
+    <SectionHeading
+      index="02"
+      label="TYPOGRAPHY"
+      title="Space Grotesk, Inter, and JetBrains Mono"
+      subtitle="Self-hosted via @fontsource with fluid editorial scaling and constrained reading measure."
+    />
+
+    <div class="type-specimen">
+      <div class="type-specimen__row">
+        <span class="type-index">Display · Space Grotesk</span>
+        <p class="type-display">Business × Systems × Technology</p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-index">H1 · Space Grotesk</span>
+        <p class="type-h1">Connecting business needs with thoughtful systems</p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-index">H2 · Space Grotesk</span>
+        <p class="type-h2">Structured requirements and collaborative execution</p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-index">H3 · Space Grotesk</span>
+        <p class="type-h3">Module decomposition and workflow clarity</p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-index">Body · Inter (max 64ch)</span>
+        <p class="type-body">
+          Information Systems sits at the intersection of people, organizational goals, and digital tools. Good systems start with clear problem framing before writing code.
+        </p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-index">Metadata · JetBrains Mono</span>
+        <p class="font-mono-meta">01 / SELECTED WORK · STATUS: IN PROGRESS · ROLE: REQUIREMENTS EXPLORATION</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Grid System -->
+  <section class="specimen-section container-editorial">
+    <SectionHeading
+      index="03"
+      label="LAYOUT GRID"
+      title="12-column desktop, 8-column tablet, 4-column mobile"
+      subtitle="Asymmetric editorial spans built on CSS Grid with fluid container padding."
+    />
+
+    <div class="grid-editorial grid-demo">
+      <div class="grid-demo__cell grid-demo__span-5 surface-panel">
+        <span class="type-index">Span 5 (Desktop) / Full (Mobile)</span>
+        <p class="type-sm">Left editorial metadata or sticky sidebar column.</p>
+      </div>
+      <div class="grid-demo__cell grid-demo__span-7 surface-panel">
+        <span class="type-index">Span 7 (Desktop) / Full (Mobile)</span>
+        <p class="type-sm">Primary asymmetric content column with balanced breathing room.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Reusable Primitives -->
+  <section class="specimen-section container-editorial">
+    <SectionHeading
+      index="04"
+      label="UI PRIMITIVES"
+      title="Buttons, status markers, and process strip"
+      subtitle="Restrained interaction feedback with accessible focus states and non-color-only indicators."
+    />
+
+    <div class="primitives-stack">
+      <div class="primitives-group">
+        <span class="type-index">Buttons</span>
+        <div class="primitives-row">
+          <Button variant="primary" arrow>Primary Action</Button>
+          <Button variant="secondary">Secondary Action</Button>
+          <Button variant="ghost" arrow>Ghost Link</Button>
+          <Button variant="primary" size="sm">Small</Button>
+        </div>
+      </div>
+
+      <div class="primitives-group">
+        <span class="type-index">Status Badges</span>
+        <div class="primitives-row">
+          <StatusBadge status="In Progress" />
+          <StatusBadge status="Prototype" />
+          <StatusBadge status="Academic" />
+          <StatusBadge status="Completed" />
+          <StatusBadge status="Concept" />
+          <StatusBadge status="Draft" />
+        </div>
+      </div>
+
+      <div class="primitives-group">
+        <span class="type-index">Process Strip</span>
+        <ProcessStrip />
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .specimen-hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .specimen-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .specimen-hero__title {
+    margin: 0 0 1.25rem;
+  }
+
+  .specimen-section {
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .swatch-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 1rem;
+  }
+
+  .swatch-card {
+    overflow: hidden;
+  }
+
+  .swatch-card__chip {
+    height: 4.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .swatch-card__info {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .swatch-card__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .swatch-card__token {
+    color: var(--color-accent);
+  }
+
+  .swatch-card__hex {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+  }
+
+  .type-specimen {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .type-specimen__row {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .type-specimen__row p {
+    margin: 0;
+  }
+
+  .grid-demo {
+    margin-top: 2rem;
+  }
+
+  .grid-demo__cell {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  @media (min-width: 1024px) {
+    .grid-demo__span-5 {
+      grid-column: 1 / span 5;
+    }
+
+    .grid-demo__span-7 {
+      grid-column: 6 / span 7;
+    }
+  }
+
+  .primitives-stack {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .primitives-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .primitives-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

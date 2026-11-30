@@ -1,0 +1,78 @@
+---
+export interface Props {
+  index: string;
+  label: string;
+  title: string;
+  subtitle?: string;
+  headingTag?: 'h1' | 'h2' | 'h3';
+  bordered?: boolean;
+}
+
+const {
+  index,
+  label,
+  title,
+  subtitle,
+  headingTag = 'h2',
+  bordered = true,
+} = Astro.props;
+
+const Heading = headingTag;
+---
+
+<header class:list={['section-heading', bordered && 'section-heading--bordered']}>
+  <div class="section-heading__meta">
+    <span class="type-index">
+      <span class="section-heading__index">{index}</span>
+      <span class="section-heading__slash" aria-hidden="true">/</span>
+      <span>{label}</span>
+    </span>
+  </div>
+  <div class="section-heading__main">
+    <Heading class="type-h2">{title}</Heading>
+    {subtitle && <p class="type-body section-heading__subtitle">{subtitle}</p>}
+  </div>
+</header>
+
+<style>
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .section-heading--bordered {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .section-heading__index {
+    color: var(--color-accent);
+  }
+
+  .section-heading__slash {
+    margin-inline: 0.35rem;
+    color: var(--color-line);
+  }
+
+  .section-heading__subtitle {
+    margin-top: 0.65rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .section-heading {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gutter);
+      align-items: baseline;
+    }
+
+    .section-heading__meta {
+      grid-column: 1 / span 4;
+    }
+
+    .section-heading__main {
+      grid-column: 5 / span 8;
+    }
+  }
+</style>

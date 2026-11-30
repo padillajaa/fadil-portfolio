@@ -1,0 +1,111 @@
+---
+import { capabilities } from '@data/skills';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+---
+
+<section class="capabilities container-editorial" data-reveal>
+  <SectionHeading
+    index="03"
+    label="CAPABILITIES"
+    title="Developing capabilities across analysis, coordination, and technology"
+    subtitle="Honest proficiency levels grounded in coursework, student organization leadership, and hands-on labs."
+  />
+
+  <div class="capabilities__grid">
+    {capabilities.map((group, idx) => (
+      <article class="capability-card surface-panel">
+        <div class="capability-card__head">
+          <span class="type-index">0{idx + 1}</span>
+          <h3 class="type-h3 capability-card__title">{group.title}</h3>
+          <p class="type-sm capability-card__desc">{group.description}</p>
+        </div>
+
+        <ul class="capability-card__list">
+          {group.skills.map((skill) => (
+            <li class="capability-card__item">
+              <span class="capability-card__skill">{skill.name}</span>
+              <span class="capability-card__level">{skill.proficiency}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .capabilities {
+    padding-top: var(--section-space);
+  }
+
+  .capabilities__grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gutter);
+  }
+
+  @media (min-width: 1024px) {
+    .capabilities__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .capability-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .capability-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .capability-card__title {
+    margin: 0;
+  }
+
+  .capability-card__desc {
+    margin: 0;
+  }
+
+  .capability-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .capability-card__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .capability-card__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .capability-card__skill {
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+
+  .capability-card__level {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+</style>

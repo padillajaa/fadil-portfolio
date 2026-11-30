@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Design Tokens — Quietly Futuristic Editorial
+   Light theme is default; dark theme is explicitly authored via [data-theme="dark"]
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Color — Light Theme (Warm Off-White + Cobalt Accent) */
+  --color-canvas: #F4F2ED;
+  --color-canvas-translucent: rgba(244, 242, 237, 0.86);
+  --color-surface: #FBFAF7;
+  --color-surface-elevated: #FFFFFF;
+  --color-ink: #17191D;
+  --color-ink-secondary: #3A3E47;
+  --color-muted: #5C6069;
+  --color-line: #DAD8D1;
+  --color-line-subtle: #E7E5DF;
+
+  --color-accent: #315BDB;
+  --color-accent-hover: #2448B8;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-soft: #E5EBFF;
+
+  --color-success: #2B694E;
+  --color-success-soft: #E4F0EA;
+  --color-warning: #8A5E1A;
+  --color-warning-soft: #F5EBD8;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Editorial Type Scale */
+  --text-display: clamp(2.35rem, 4.6vw, 4.125rem);
+  --text-h1: clamp(2rem, 3.6vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 2.4vw, 2.125rem);
+  --text-h3: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-mono: 0.75rem;
+
+  /* Measure */
+  --measure-prose: 64ch;
+  --measure-wide: 76ch;
+
+  /* Spacing & Layout */
+  --container-max: 82.5rem; /* 1320px */
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 4.25rem;
+  --section-space: clamp(4rem, 8vw, 7.5rem);
+  --grid-gutter: clamp(1rem, 2vw, 1.75rem);
+
+  /* Radii — restrained editorial geometry */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Elevation — minimal, rule-first */
+  --shadow-sm: 0 1px 2px rgba(23, 25, 29, 0.05);
+  --shadow-md: 0 8px 24px rgba(23, 25, 29, 0.08);
+  --shadow-sheet: -8px 0 32px rgba(23, 25, 29, 0.14);
+
+  /* Motion & Interaction Tokens */
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 40;
+  --z-backdrop: 50;
+  --z-sheet: 60;
+  --z-skip: 100;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #111318;
+  --color-canvas-translucent: rgba(17, 19, 24, 0.86);
+  --color-surface: #191D25;
+  --color-surface-elevated: #202530;
+  --color-ink: #F2F1ED;
+  --color-ink-secondary: #C8CBD2;
+  --color-muted: #A1A6B0;
+  --color-line: #303541;
+  --color-line-subtle: #232732;
+
+  --color-accent: #8EA5FF;
+  --color-accent-hover: #AABCFB;
+  --color-accent-ink: #111318;
+  --color-accent-soft: #202A49;
+
+  --color-success: #5EB58E;
+  --color-success-soft: #172B23;
+  --color-warning: #E0B263;
+  --color-warning-soft: #2D2516;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-sheet: -8px 0 36px rgba(0, 0, 0, 0.55);
+}

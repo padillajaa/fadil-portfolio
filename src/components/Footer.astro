@@ -1,0 +1,155 @@
+---
+import { profile } from '@data/profile';
+---
+
+<footer class="site-footer rule-top">
+  <div class="container-editorial site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">{profile.displayName}</p>
+      <p class="type-sm">{profile.identityTagline} · {profile.education}</p>
+    </div>
+
+    <div class="site-footer__links">
+      <div class="site-footer__col">
+        <span class="type-index">Navigation</span>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/experience/">Experience</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <span class="type-index">Connect</span>
+        <ul>
+          <li>
+            {profile.contact.email ? (
+              <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+            ) : (
+              <span class="site-footer__todo">Email — TODO: owner confirmation</span>
+            )}
+          </li>
+          <li>
+            {profile.contact.linkedin ? (
+              <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            ) : (
+              <span class="site-footer__todo">LinkedIn — TODO: owner confirmation</span>
+            )}
+          </li>
+          <li>
+            {profile.contact.github ? (
+              <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            ) : (
+              <span class="site-footer__todo">GitHub — TODO: owner confirmation</span>
+            )}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom rule-top">
+      <p class="font-mono-meta site-footer__copy">
+        © {new Date().getFullYear()} {profile.displayName}. Built with Astro.
+      </p>
+      <a href="#top" class="font-mono-meta site-footer__top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-space);
+    padding-block: 3rem 2rem;
+    background-color: var(--color-canvas);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .site-footer__name {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .site-footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .site-footer__col ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .site-footer__col a {
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-footer__col a:hover {
+    color: var(--color-accent);
+  }
+
+  .site-footer__todo {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .site-footer__bottom {
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-footer__copy {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .site-footer__top {
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-footer__top:hover {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5rem var(--grid-gutter);
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / span 5;
+    }
+
+    .site-footer__links {
+      grid-column: 7 / span 6;
+    }
+
+    .site-footer__bottom {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

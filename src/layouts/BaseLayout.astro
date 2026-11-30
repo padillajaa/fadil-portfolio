@@ -1,0 +1,41 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import BaseHead, { type Props as HeadProps } from '@components/BaseHead.astro';
+import '@styles/global.css';
+
+export interface Props extends HeadProps {}
+
+const headProps = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      (function () {
+        function getPreferredTheme() {
+          try {
+            const stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') return stored;
+          } catch {}
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function applyTheme(doc) {
+          doc.documentElement.setAttribute('data-theme', getPreferredTheme());
+        }
+
+        applyTheme(document);
+        document.addEventListener('astro:before-swap', function (ev) {
+          applyTheme(ev.newDocument);
+        });
+      })();
+    </script>
+    <BaseHead {...headProps} />
+    <ClientRouter />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <slot />
+  </body>
+</html>

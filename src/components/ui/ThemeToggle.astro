@@ -1,0 +1,121 @@
+---
+export interface Props {
+  showLabel?: boolean;
+}
+
+const { showLabel = true } = Astro.props;
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  aria-pressed="false"
+>
+  <span class="theme-toggle__icons" aria-hidden="true">
+    <!-- Sun icon (shown in dark mode to switch to light) -->
+    <svg class="theme-toggle__sun" width="15" height="15" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75" />
+      <path
+        d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+      />
+    </svg>
+    <!-- Moon icon (shown in light mode to switch to dark) -->
+    <svg class="theme-toggle__moon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+  {showLabel && <span class="theme-toggle__label" data-theme-label>Dark</span>}
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.65rem;
+    background-color: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-ink-secondary);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .theme-toggle__icons {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Default (light): show moon to switch to dark */
+  .theme-toggle__sun {
+    display: none;
+  }
+  .theme-toggle__moon {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .theme-toggle__sun {
+    display: block;
+  }
+  :global([data-theme='dark']) .theme-toggle__moon {
+    display: none;
+  }
+</style>
+
+<script>
+  function syncThemeToggles() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      const label = btn.querySelector('[data-theme-label]');
+      if (label) {
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+    });
+  }
+
+  function initThemeToggle() {
+    syncThemeToggles();
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // ignore storage errors
+        }
+        syncThemeToggles();
+      });
+    });
+  }
+
+  initThemeToggle();
+  document.addEventListener('astro:page-load', initThemeToggle);
+</script>

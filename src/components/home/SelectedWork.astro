@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import ProjectCard from '@components/work/ProjectCard.astro';
+import Button from '@components/ui/Button.astro';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const [leadProject, ...secondaryProjects] = featuredProjects;
+---
+
+<section class="selected-work container-editorial">
+  <SectionHeading
+    index="02"
+    label="SELECTED WORK"
+    title="Projects in system analysis, workflows, and strategy"
+    subtitle="Each entry distinguishes personal contribution from team scope, and marks unconfirmed details as draft."
+  />
+
+  <div class="selected-work__grid">
+    {leadProject && (
+      <div class="selected-work__lead">
+        <ProjectCard project={leadProject} variant="featured" indexNumber="01" />
+      </div>
+    )}
+
+    {secondaryProjects.length > 0 && (
+      <div class="selected-work__pair">
+        {secondaryProjects.map((project, idx) => (
+          <ProjectCard
+            project={project}
+            variant="standard"
+            indexNumber={`0${idx + 2}`}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="selected-work__more">
+    <Button href="/work/" variant="secondary" arrow>
+      View all projects & technical labs
+    </Button>
+  </div>
+</section>
+
+<style>
+  .selected-work {
+    padding-top: var(--section-space);
+  }
+
+  .selected-work__grid {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--grid-gutter);
+  }
+
+  .selected-work__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gutter);
+  }
+
+  @media (min-width: 768px) {
+    .selected-work__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .selected-work__more {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>
