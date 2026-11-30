@@ -1,0 +1,492 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PageLayout from '@layouts/PageLayout.astro';
+import StatusBadge from '@components/ui/StatusBadge.astro';
+import ProjectSchematic from '@components/work/ProjectSchematic.astro';
+import { profile } from '@data/profile';
+
+export interface Props {
+  project: CollectionEntry<'projects'>;
+  prevProject?: CollectionEntry<'projects'>;
+  nextProject?: CollectionEntry<'projects'>;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { title, description, category, status, year, role, technologies, contributions, links } =
+  project.data;
+
+const schematicCaptions: Record<string, string> = {
+  masif: 'System architecture concept connecting public information and internal organizational modules.',
+  'monitoring-hasil-tani': 'Proposed reporting workflow from farmer input to extension officer monitoring.',
+  'desa-kwangsen': 'Multi-framework strategic analysis across village-level economic activities.',
+  'linux-security-labs': 'Isolated virtual machine lab topology for Linux administration and monitoring exercises.',
+  'wordpress-hardening': 'HTTP response security headers implemented via a custom WordPress plugin.',
+  'irawan-gym': 'Visual communication deliverables: promotional cinematic video and poster design.',
+  'yuk-travel': 'Static multi-section travel website prototype layout built with HTML, CSS, and Bootstrap.',
+};
+
+const diagramCaption = schematicCaptions[project.id] ?? 'Conceptual project diagram.';
+---
+
+<PageLayout
+  title={`${title} — ${profile.displayName}`}
+  description={description}
+>
+  <article class="case-study">
+    <!-- Case Study Hero -->
+    <header class="case-hero container-editorial">
+      <div class="case-hero__breadcrumb">
+        <a href="/work/" class="font-mono-meta case-hero__back">
+          <span aria-hidden="true">←</span> Back to Work
+        </a>
+        <div class="case-hero__badges">
+          <span class="type-index">{category}</span>
+          <StatusBadge status={status} size="sm" />
+        </div>
+      </div>
+
+      <h1 class="type-h1 case-hero__title">{title}</h1>
+      <p class="type-lead case-hero__lead">{description}</p>
+
+      {project.id === 'monitoring-hasil-tani' && (
+        <div class="case-hero__academic surface-panel">
+          <span class="type-index case-hero__academic-tag">Academic Collaboration</span>
+          <p class="type-sm case-hero__academic-text">
+            Associated with the ICETECH 2026 program listing: “Requirements Analysis for the Development of a Digital Forest Monitoring Application” (Room 6 · 22 October 2026).
+          </p>
+        </div>
+      )}
+    </header>
+
+    <!-- Main Asymmetric Grid: Sticky Metadata Sidebar + Prose -->
+    <div class="container-editorial case-body grid-editorial">
+      <aside class="case-sidebar" aria-label="Project metadata">
+        <div class="case-sidebar__panel surface-panel">
+          <div class="case-meta-block">
+            <span class="type-index">Role</span>
+            <p class="case-meta-block__val">{role}</p>
+          </div>
+
+          {year && (
+            <div class="case-meta-block">
+              <span class="type-index">Year</span>
+              <p class="case-meta-block__val">{year}</p>
+            </div>
+          )}
+
+          {contributions.length > 0 && (
+            <div class="case-meta-block">
+              <span class="type-index">My Contributions</span>
+              <ul class="case-meta-list">
+                {contributions.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {technologies.length > 0 && (
+            <div class="case-meta-block">
+              <span class="type-index">Tools & Technologies</span>
+              <ul class="case-tech-list">
+                {technologies.map((tech) => (
+                  <li>
+                    <span class="case-tech-list__name">{tech.name}</span>
+                    <span class="font-mono-meta case-tech-list__usage">{tech.usage}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {(links?.github || links?.demo) && (
+            <div class="case-meta-block">
+              <span class="type-index">Verified Links</span>
+              <div class="case-links">
+                {links.github && (
+                  <a
+                    href={links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-meta case-link"
+                  >
+                    Source repository ↗
+                  </a>
+                )}
+                {links.demo && (
+                  <a
+                    href={links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-meta case-link"
+                  >
+                    Live preview ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <div class="case-main">
+        <!-- Intentional Diagram Block -->
+        <figure class="case-figure surface-panel" data-reveal>
+          <ProjectSchematic projectId={project.id} size="feature" />
+          <figcaption class="font-mono-meta case-figure__caption">
+            {diagramCaption}
+          </figcaption>
+        </figure>
+
+        <!-- Markdown Case Study Content -->
+        <div class="case-prose" data-reveal>
+          <slot />
+        </div>
+      </div>
+    </div>
+
+    <!-- Previous / Next Project Navigation -->
+    <nav class="container-editorial case-pager rule-top" aria-label="Project navigation">
+      <div class="case-pager__slot">
+        {prevProject && (
+          <a href={`/work/${prevProject.id}/`} class="case-pager__link">
+            <span class="type-index">← Previous Project</span>
+            <span class="case-pager__title">{prevProject.data.title}</span>
+          </a>
+        )}
+      </div>
+
+      <div class="case-pager__slot case-pager__slot--next">
+        {nextProject && (
+          <a href={`/work/${nextProject.id}/`} class="case-pager__link">
+            <span class="type-index">Next Project →</span>
+            <span class="case-pager__title">{nextProject.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</PageLayout>
+
+<style>
+  .case-hero {
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .case-hero__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-hero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .case-hero__back:hover {
+    color: var(--color-accent);
+  }
+
+  .case-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .case-hero__title {
+    margin: 0 0 1rem;
+    max-width: 24ch;
+  }
+
+  .case-hero__lead {
+    margin: 0;
+  }
+
+  .case-hero__academic {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .case-hero__academic-tag {
+    color: var(--color-accent);
+  }
+
+  .case-hero__academic-text {
+    margin: 0;
+    color: var(--color-ink-secondary);
+  }
+
+  /* Body Grid */
+  .case-body {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    row-gap: 2.5rem;
+  }
+
+  .case-sidebar {
+    grid-column: 1 / -1;
+  }
+
+  .case-sidebar__panel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .case-meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .case-meta-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .case-meta-block__val {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .case-meta-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  .case-tech-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .case-tech-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+  }
+
+  .case-tech-list__name {
+    color: var(--color-ink);
+  }
+
+  .case-tech-list__usage {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+  }
+
+  .case-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .case-link {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .case-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Main Column */
+  .case-main {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .case-figure {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+  }
+
+  .case-figure__caption {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-line-subtle);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* Editorial Prose Styling */
+  .case-prose {
+    max-width: var(--measure-prose);
+    color: var(--color-ink-secondary);
+    font-size: var(--text-body);
+    line-height: 1.7;
+  }
+
+  .case-prose :global(h2) {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin: 2.5rem 0 0.85rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line-subtle);
+  }
+
+  .case-prose :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .case-prose :global(h3) {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    color: var(--color-ink);
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .case-prose :global(p) {
+    margin: 0 0 1.15rem;
+  }
+
+  .case-prose :global(ul),
+  .case-prose :global(ol) {
+    margin: 0 0 1.25rem;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .case-prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.15rem;
+    background-color: var(--color-surface);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-sm);
+    color: var(--color-ink-secondary);
+  }
+
+  .case-prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .case-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: var(--text-sm);
+  }
+
+  .case-prose :global(th),
+  .case-prose :global(td) {
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .case-prose :global(th) {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+  }
+
+  .case-prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: 0.12rem 0.35rem;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Pager */
+  .case-pager {
+    margin-top: clamp(3.5rem, 6vw, 5rem);
+    padding-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .case-pager__slot--next {
+    text-align: left;
+  }
+
+  .case-pager__link {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .case-pager__link:hover .case-pager__title {
+    color: var(--color-accent);
+  }
+
+  .case-pager__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 768px) {
+    .case-pager {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-pager__slot--next {
+      text-align: right;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .case-sidebar {
+      grid-column: 1 / span 4;
+    }
+
+    .case-sidebar__panel {
+      position: sticky;
+      top: calc(var(--nav-height) + 1.5rem);
+    }
+
+    .case-main {
+      grid-column: 5 / span 8;
+    }
+  }
+</style>

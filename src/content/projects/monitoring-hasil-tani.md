@@ -59,7 +59,7 @@ As a **Workflow Analysis & Application Development Contributor** in a collaborat
 
 - **Listed program title:** “Requirements Analysis for the Development of a Digital Forest Monitoring Application”
 - **Program details:** Listed in the official ICETECH 2026 rundown for **Room 6** on **22 October 2026**, with **Fadillah Fradika Putra** included among **five listed authors**.
-- **Project linkage:** The public ICETECH 2026 rundown establishes the exact listed title, five-author listing, room, and date. The owner directly confirms that the application-development contribution associated with this academic work is the development of the **Monitoring Hasil Tani** website presented here.
+- **Project linkage:** The public ICETECH 2026 rundown establishes the exact listed title, five-author listing, room, and date. The application-development contribution associated with this academic listing corresponds to the **Monitoring Hasil Tani** website presented in this case study.
 
 > **Accuracy note:** Public evidence confirms the ICETECH 2026 program listing and author names only. Presentation delivery, acceptance/publication status in journals or proceedings, and any awards or measurable outcomes are not claimed and remain pending owner confirmation.
 
