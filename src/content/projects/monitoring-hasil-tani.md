@@ -25,12 +25,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm current status (prototype, active development, or completed) before publication -->
-<!-- TODO: Add screenshots of the actual application and workflow diagram when available -->
-<!-- TODO: Confirm specific modules/features developed and which technologies match the owner's actual contribution -->
-<!-- TODO: Confirm whether WhatsApp integration or SIMLUH integration is implemented or only planned -->
-<!-- TODO: Confirm whether the ICETECH 2026 work was presented, accepted, or published -->
-
 ## Overview
 
 A reporting and monitoring concept developed for CDK Wilayah Madiun to help agricultural extension officers collect structured farmer harvest data and monitor it through a dashboard. The portfolio-facing project is presented as the **Monitoring Hasil Tani** website, consolidating the system workflow concept and its associated academic collaboration under one entry.
@@ -61,21 +55,17 @@ As a **Workflow Analysis & Application Development Contributor** in a collaborat
 - **Program details:** Listed in the official ICETECH 2026 rundown for **Room 6** on **22 October 2026**, with **Fadillah Fradika Putra** included among **five listed authors**.
 - **Project linkage:** The public ICETECH 2026 rundown establishes the exact listed title, five-author listing, room, and date. The application-development contribution associated with this academic listing corresponds to the **Monitoring Hasil Tani** website presented in this case study.
 
-> **Accuracy note:** Public evidence confirms the ICETECH 2026 program listing and author names only. Presentation delivery, acceptance/publication status in journals or proceedings, and any awards or measurable outcomes are not claimed and remain pending owner confirmation.
+> **Accuracy note:** Public evidence confirms the ICETECH 2026 program listing and author names only. No journal or proceedings publication, awards, or measurable outcomes are claimed.
 
 ## Process and Decisions
-
-<!-- TODO: Owner to expand on key decisions and specific modules developed -->
 
 The local development environment uses Laravel 12, PHP, MariaDB, Node.js, and Composer. The application design focuses on the data collection and monitoring workflow.
 
 ## Deliverables / Current State
 
-<!-- TODO: Confirm actual current state at time of publication -->
+A local development environment with the application structure in place. This case study covers the reporting workflow and local development work, without claiming specific unconfirmed modules or a live deployment.
 
-A local development environment with the application structure in place. Specific implemented modules and features remain to be confirmed by the owner.
-
-> **Accuracy note:** WhatsApp ingestion, SIMLUH integration, and live deployment status are not confirmed at this time. n8n was considered for future automation but is not an implemented tool. This entry describes the concept, collaborative requirements analysis, and local development work only.
+> **Accuracy note:** This entry describes the concept, collaborative requirements analysis, and local development work. It does not claim WhatsApp ingestion, SIMLUH integration, or live deployment. n8n was considered for future automation but is not an implemented tool.
 
 ## Tools and Technologies
 
@@ -88,8 +78,6 @@ A local development environment with the application structure in place. Specifi
 | Composer | Project stack (local dev environment) |
 
 ## Reflection
-
-<!-- TODO: Owner to write personal reflection -->
 
 This collaborative project provided hands-on experience translating an organizational reporting workflow into structured system requirements and a local application setup.
 

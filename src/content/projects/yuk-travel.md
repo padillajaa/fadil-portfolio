@@ -21,8 +21,6 @@ links:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm whether live preview screenshots may be shown publicly -->
-
 ## Overview
 
 An early static travel-themed website prototype created as a foundational web development learning project. The prototype organizes static sections for travel services such as tickets, accommodation, promotions, and contact.

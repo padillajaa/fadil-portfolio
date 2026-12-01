@@ -23,11 +23,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm current project status before publication -->
-<!-- TODO: Add approved use case/activity diagrams when available -->
-<!-- TODO: Confirm which modules are implemented vs planned -->
-<!-- TODO: Add GitHub link if repository is public -->
-
 ## Overview
 
 A collaborative initiative to build an information system for HMPS MASIF, the Information Systems student association at Universitas PGRI Madiun. The system aims to organize member data, organizational periods, internal operations, and activities through a public-facing website and an internal management panel.
@@ -47,8 +42,6 @@ Design and develop an integrated information system that handles:
 
 ## My Contribution
 
-<!-- TODO: Owner to confirm and expand on personal contribution vs team contribution -->
-
 Fadil's role focused on the analysis and coordination side of the project:
 
 - Explored and documented organizational requirements and business rules.
@@ -58,15 +51,11 @@ Fadil's role focused on the analysis and coordination side of the project:
 
 ## Process and Decisions
 
-<!-- TODO: Add workflow diagrams when available -->
-
 The project scope was discussed across multiple sessions, covering topics such as member data structure, role-based access control, cadre development milestones, and finance reporting requirements.
 
 ## Deliverables / Current State
 
-<!-- TODO: Confirm current state at time of publication -->
-
-Project is currently in collaborative development. Specific modules and their implementation status to be confirmed by the owner before publication.
+The work is in collaborative development. This case study focuses on requirements exploration and coordination; it does not claim that every planned module has been implemented.
 
 ## Tools and Technologies
 
@@ -78,8 +67,6 @@ Project is currently in collaborative development. Specific modules and their im
 | Filament | Planned for internal admin panel |
 
 ## Reflection
-
-<!-- TODO: Owner to write personal reflection -->
 
 Working on this project developed an understanding of how to translate organizational needs into structured system requirements, and how to coordinate across multiple contributors with different areas of focus.
 

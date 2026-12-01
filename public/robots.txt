@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fadil-portfolio.fradikadev.workers.dev/sitemap-index.xml

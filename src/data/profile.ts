@@ -22,10 +22,10 @@ export const profile = {
   about:
     "I'm an Information Systems student at Universitas PGRI Madiun with an interest in the space between business and technology. I enjoy understanding problems, organizing ideas, and translating user or organizational needs into clear system requirements and workflows. Through academic projects, student organization leadership, internship experience, and technical labs, I'm developing a practical perspective on how digital solutions are planned, designed, and improved.",
 
-  // Contact — TODO: replace placeholders when confirmed by owner
+  // Unconfirmed contact details stay null and are omitted from public output.
   contact: {
     email: null, // TODO: add public email
     linkedin: null, // TODO: add LinkedIn URL
-    github: null, // TODO: add GitHub URL
+    github: 'https://github.com/padillajaa',
   },
 } as const;

@@ -22,10 +22,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm scope and confirm diagrams may be published -->
-<!-- TODO: Add final approved analysis diagrams when available -->
-<!-- TODO: Confirm the exact assignment context and methodology summary -->
-
 ## Overview
 
 A strategic analysis of Desa Kwangsen conducted as academic coursework, applying business analysis frameworks to understand the village's economic potential, challenges, and competitive dynamics. The analysis scope covers the village as a whole, not limited to a single business unit.
@@ -55,15 +51,13 @@ Based on available contextual information within the assignment scope:
 
 ## Process and Decisions
 
-<!-- TODO: Owner to add methodology details -->
-
 The analysis was based on available information within the assignment scope. Where information was limited, the analysis clearly notes the boundaries of the available data.
 
 ## Deliverables / Current State
 
-Academic analysis completed as coursework. Final approved diagrams and excerpts to be added when cleared for publication.
+Academic analysis completed as coursework. This case study summarizes the frameworks and findings discussed in the assignment.
 
-> **Accuracy note:** This analysis was conducted within an academic assignment context using available information. It does not represent a full field audit or comprehensive primary research unless otherwise confirmed.
+> **Accuracy note:** This academic analysis uses information within the coursework scope; it is not presented as a full field audit or comprehensive primary research.
 
 ## Frameworks Used
 
@@ -74,8 +68,6 @@ Academic analysis completed as coursework. Final approved diagrams and excerpts 
 | Value Chain | Economic activity and value flow mapping |
 
 ## Reflection
-
-<!-- TODO: Owner to write personal reflection -->
 
 Applying multiple business frameworks to a real local context — even within an academic setting — developed practical skills in structuring complex information and drawing reasoned conclusions from limited data.
 

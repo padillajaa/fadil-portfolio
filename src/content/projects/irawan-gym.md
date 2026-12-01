@@ -13,9 +13,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm public display permission for Irawan Gym brand, video, and poster assets -->
-<!-- TODO: Add original poster image or approved video link when available -->
-
 ## Overview
 
 Creative and digital media work produced for **Irawan Gym**, consisting of a promotional cinematic video and a promotional poster design.
@@ -25,4 +22,4 @@ Creative and digital media work produced for **Irawan Gym**, consisting of a pro
 - Promotional cinematic video.
 - Promotional poster design.
 
-> **Accuracy note:** Both deliverables are confirmed by the owner as personal work. Specific editing tools, campaign metrics, and public display assets are omitted or pending confirmation.
+> **Accuracy note:** Both deliverables are confirmed as personal work. This case study does not claim campaign metrics or specify editing tools.

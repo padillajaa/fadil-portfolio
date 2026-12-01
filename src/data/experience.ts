@@ -38,7 +38,7 @@ export const experience: ExperienceEntry[] = [
     period: '14–15 October 2026',
     location: 'Pangongangan, Madiun City',
     draftDescription:
-      'Community-engagement initiative introducing traditional games and their cultural values to local children and residents. Led practical game sessions alongside fellow students and was quoted in official UNIPMA coverage.',
+      'Community-engagement initiative introducing traditional games and their cultural values to local children. Facilitated game sessions alongside fellow students, encouraging social interaction and community engagement.',
     highlights: [
       'Led practical traditional game sessions with local children and residents.',
       'Represented HMPS MASIF as Chairperson in community-service outreach.',
@@ -68,7 +68,7 @@ export const experience: ExperienceEntry[] = [
     type: 'initiative',
     period: null, // TODO: Owner to confirm period and latest status
     draftDescription:
-      'An early-stage student entrepreneurship initiative combining boxing and running into a sports-oriented concept. Passed the first internal review stage.',
+      'An early-stage student entrepreneurship initiative combining boxing and running into a sports-oriented concept.',
     highlights: [
       'Student entrepreneurship initiative combining boxing and running.',
       'Early-stage concept development.',

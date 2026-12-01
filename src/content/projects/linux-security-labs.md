@@ -28,10 +28,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm labs are complete or still ongoing -->
-<!-- TODO: Add selected sanitized terminal screenshots when available -->
-<!-- TODO: Add simple lab topology diagram when available -->
-
 ## Overview
 
 Academic lab practice from the KSI (Keamanan Sistem Informasi) course, covering Linux system administration and security fundamentals through hands-on virtual machine exercises. The labs provide practical exposure to tools and concepts relevant to system administration and security.
@@ -61,13 +57,9 @@ Security fundamentals are a core part of an Information Systems curriculum. Thes
 
 ## Deliverables / Current State
 
-<!-- TODO: Confirm which labs are completed -->
-
-Lab exercises completed as part of the KSI course. Selected terminal screenshots (with sensitive data removed) and lab topology diagram to be added when available.
+Lab exercises completed as part of the KSI course. This case study summarizes the tools and concepts practiced in the virtual environment.
 
 ## Reflection
-
-<!-- TODO: Owner to write personal reflection -->
 
 Hands-on practice with Linux and security tools provided practical context for theoretical security concepts, reinforcing an understanding of how systems are configured and monitored.
 

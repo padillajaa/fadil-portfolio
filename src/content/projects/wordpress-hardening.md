@@ -19,10 +19,6 @@ contributions:
 draft: true
 ---
 
-<!-- TODO: Owner to confirm current live status of the WordPress installation -->
-<!-- TODO: Add sanitized configuration screenshots when available -->
-<!-- TODO: Add header test output (e.g., from Security Headers scanner) if available -->
-
 ## Overview
 
 A small applied security configuration project focused on improving the HTTP security posture of a WordPress website. The work involved developing a custom plugin named "MASIF Security Headers" to implement important browser security headers that were missing from the default WordPress setup.
@@ -52,9 +48,7 @@ The plugin approach was chosen over server-level configuration to keep the setup
 
 ## Deliverables / Current State
 
-<!-- TODO: Confirm current live status -->
-
-Custom WordPress plugin implemented with the security headers. Live status of the WordPress installation to be confirmed by the owner.
+Custom WordPress plugin implemented with the security headers and tested to verify their output.
 
 > **Positioning note:** This is a focused security configuration project, not a comprehensive security audit or certified security implementation.
 
@@ -66,8 +60,6 @@ Custom WordPress plugin implemented with the security headers. Live status of th
 | PHP | Plugin development |
 
 ## Reflection
-
-<!-- TODO: Owner to write personal reflection -->
 
 This project provided practical experience translating security header concepts into a working implementation, connecting theoretical knowledge from security studies to an applied configuration task.
 

@@ -20,32 +20,30 @@ import { profile } from '@data/profile';
         </ul>
       </div>
 
-      <div class="site-footer__col">
-        <span class="type-index">Connect</span>
-        <ul>
-          <li>
-            {profile.contact.email ? (
-              <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
-            ) : (
-              <span class="site-footer__todo">Email — Available soon</span>
+      {(profile.contact.email || profile.contact.linkedin || profile.contact.github) && (
+        <div class="site-footer__col">
+          <span class="type-index">Connect</span>
+          <ul>
+            {profile.contact.email && (
+              <li><a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></li>
             )}
-          </li>
-          <li>
-            {profile.contact.linkedin ? (
-              <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            ) : (
-              <span class="site-footer__todo">LinkedIn — Coming soon</span>
+            {profile.contact.linkedin && (
+              <li>
+                <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
             )}
-          </li>
-          <li>
-            {profile.contact.github ? (
-              <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            ) : (
-              <span class="site-footer__todo">GitHub — Coming soon</span>
+            {profile.contact.github && (
+              <li>
+                <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </li>
             )}
-          </li>
-        </ul>
-      </div>
+          </ul>
+        </div>
+      )}
     </div>
 
     <div class="site-footer__bottom rule-top">
@@ -102,12 +100,6 @@ import { profile } from '@data/profile';
 
   .site-footer__col a:hover {
     color: var(--color-accent);
-  }
-
-  .site-footer__todo {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-muted);
   }
 
   .site-footer__bottom {

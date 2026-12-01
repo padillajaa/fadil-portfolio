@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://fadil-portfolio.workers.dev', // TODO: update when custom domain is confirmed
+  site: 'https://fadil-portfolio.fradikadev.workers.dev',
 
   integrations: [
     mdx(),
