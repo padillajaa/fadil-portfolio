@@ -7,6 +7,7 @@ compatibility_date = "2026-11-30"
 # Serve static files from the Astro build output directory
 [assets]
 directory = "./dist"
+not_found_handling = "404-page"
 
 # No Worker script needed — purely static asset serving
 # If a custom _worker.js is added in the future, declare it here with main = "_worker.js"

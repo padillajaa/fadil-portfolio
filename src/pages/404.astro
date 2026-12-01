@@ -1,0 +1,87 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import Button from '@components/ui/Button.astro';
+import { profile } from '@data/profile';
+---
+
+<PageLayout
+  title={`404 — Page not found | ${profile.displayName}`}
+  description="This page could not be found. Return home or explore the project archive."
+>
+  <section class="not-found container-editorial">
+    <div class="not-found__grid">
+      <div class="not-found__visual">
+        <span class="type-index">FIELD NOTE / 404</span>
+        <p class="not-found__number" aria-hidden="true">404</p>
+      </div>
+      <div class="not-found__content">
+        <h1 class="type-h1">Looks like this page took a different route.</h1>
+        <p class="type-lead">
+          Don’t worry. Let’s get you back to where things make sense.
+        </p>
+        <div class="not-found__actions">
+          <Button href="/" variant="primary" size="lg" arrow>Go to homepage</Button>
+          <Button href="/work/" variant="secondary" size="lg" arrow>Explore the work index</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .not-found {
+    min-height: min(68vh, 52rem);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+
+  .not-found__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .not-found__visual {
+    min-width: 0;
+    color: var(--color-accent);
+  }
+
+  .not-found__number {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 24vw, 20rem);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.09em;
+  }
+
+  .not-found__content {
+    max-width: 40rem;
+  }
+
+  .not-found__content h1 {
+    margin: 0 0 1rem;
+    max-width: 15ch;
+  }
+
+  .not-found__content p {
+    margin: 0;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .not-found__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

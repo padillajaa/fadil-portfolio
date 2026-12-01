@@ -1,0 +1,463 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import ProcessStrip from '@components/ui/ProcessStrip.astro';
+import Button from '@components/ui/Button.astro';
+import { profile } from '@data/profile';
+
+const interests = [
+  {
+    title: 'Business Analysis',
+    description: 'Understanding the context behind a need and making the problem clearer.',
+  },
+  {
+    title: 'System Analysis',
+    description: 'Turning information and requirements into structured workflows.',
+  },
+  {
+    title: 'Product Management',
+    description: 'Connecting user needs, product decisions, and practical delivery.',
+  },
+  {
+    title: 'IT Project Management',
+    description: 'Helping people, tasks, and teams stay coordinated around shared goals.',
+  },
+];
+
+const careerDirections = [
+  'Business Analysis',
+  'System Analysis',
+  'Product Management',
+  'IT Project Management',
+];
+
+const selectedProjects = [
+  {
+    title: 'MASIF Information System',
+    description: 'Requirements exploration, organizational workflows, and team coordination.',
+    href: '/work/masif/',
+  },
+  {
+    title: 'Monitoring Hasil Tani',
+    description: 'A collaborative reporting workflow and application-development contribution.',
+    href: '/work/monitoring-hasil-tani/',
+  },
+  {
+    title: 'Desa Kwangsen Analysis',
+    description: 'Strategic and value-chain analysis across village economic activities.',
+    href: '/work/desa-kwangsen/',
+  },
+];
+---
+
+<PageLayout
+  title={`About — ${profile.displayName}`}
+  description="Meet Fadil Fradika, an Information Systems student interested in connecting business needs, people, and technology."
+>
+  <header class="about-hero container-editorial">
+    <div class="grid-editorial about-hero__grid">
+      <div class="about-hero__meta">
+        <span class="type-index">ABOUT / {profile.displayName}</span>
+      </div>
+      <div class="about-hero__content">
+        <h1 class="type-h1 about-hero__title">A practical perspective on people, business, and technology.</h1>
+        <p class="type-lead about-hero__lead">
+          I am an Information Systems student interested in connecting business understanding, people, and technology to create practical digital solutions.
+        </p>
+        <p class="type-body about-hero__note">
+          I’m adaptable and sociable, and I enjoy organizing people and ideas. I like understanding how a problem affects people and an organization, then helping structure a solution with the team.
+        </p>
+        <div class="about-hero__identity" aria-label="Professional identity">
+          <span>{profile.identityTagline}</span>
+          <span>{profile.education}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="about-section container-editorial" aria-label="Academic background">
+    <SectionHeading
+      index="01"
+      label="ACADEMIC BACKGROUND"
+      title="Learning how organizations and systems work"
+    />
+    <div class="academic-panel surface-panel">
+      <div class="academic-panel__program">
+        <span class="type-index">PROGRAM</span>
+        <h3 class="type-h3">Bachelor of Information Systems</h3>
+        <p class="type-body">S1 Sistem Informasi · Universitas PGRI Madiun</p>
+      </div>
+      <dl class="academic-facts">
+        <div>
+          <dt class="type-index">STUDY STATUS</dt>
+          <dd>Student · Semester 5</dd>
+        </div>
+        <div>
+          <dt class="type-index">ACADEMIC JOURNEY</dt>
+          <dd>Started {profile.entryYear}</dd>
+        </div>
+        <div>
+          <dt class="type-index">EXPECTED GRADUATION</dt>
+          <dd>2028</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="about-section container-editorial" aria-label="Interests and professional focus">
+    <SectionHeading
+      index="02"
+      label="INTERESTS & FOCUS"
+      title="Where business questions meet digital systems"
+      subtitle="I’m building a broad foundation across analysis, product thinking, and collaborative delivery."
+    />
+    <div class="interest-grid">
+      {interests.map((interest, index) => (
+        <article class="interest-item">
+          <span class="type-index">0{index + 1}</span>
+          <h3 class="type-h3">{interest.title}</h3>
+          <p class="type-body">{interest.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-section container-editorial" aria-label="How I approach problems">
+    <SectionHeading
+      index="03"
+      label="HOW I APPROACH PROBLEMS"
+      title="Start with the context, then make the work clearer"
+      subtitle="A thoughtful solution begins with understanding the people and circumstances around the problem."
+    />
+    <div class="about-process">
+      <ProcessStrip />
+    </div>
+  </section>
+
+  <section class="about-section container-editorial" aria-label="Working philosophy">
+    <SectionHeading
+      index="04"
+      label="WORKING PHILOSOPHY"
+      title="Technology should respond to real needs."
+    />
+    <blockquote class="about-philosophy">
+      <p>
+        I believe digital systems are most useful when they reflect how people work and what an organization genuinely needs. Clear communication and shared understanding make better foundations for building.
+      </p>
+    </blockquote>
+  </section>
+
+  <section class="about-section container-editorial" aria-label="Career direction">
+    <SectionHeading
+      index="05"
+      label="CAREER DIRECTION"
+      title="Growing toward roles that connect people and delivery"
+      subtitle="I’m interested in developing toward work where I can help teams translate business needs into clear systems, product decisions, and coordinated plans."
+    />
+    <ul class="career-directions">
+      {careerDirections.map((direction, index) => (
+        <li>
+          <span class="type-index">0{index + 1}</span>
+          <span>{direction}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="about-section container-editorial" aria-label="Selected projects and contact">
+    <SectionHeading
+      index="06"
+      label="SELECTED WORK"
+      title="A few projects that reflect what I’m learning"
+    />
+    <div class="about-projects">
+      {selectedProjects.map((project, index) => (
+        <a class="about-project" href={project.href}>
+          <span class="type-index">0{index + 1} / PROJECT</span>
+          <h3 class="type-h3">{project.title}</h3>
+          <p class="type-body">{project.description}</p>
+          <span class="about-project__link">View case study <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+    <div class="about-contact surface-panel">
+      <div>
+        <span class="type-index">LET’S CONNECT</span>
+        <h2 class="type-h3">Interested in working or learning together?</h2>
+        <p class="type-body">
+          You can explore my work or connect through my public GitHub profile.
+        </p>
+      </div>
+      <div class="about-contact__actions">
+        <Button href="/work/" variant="secondary" arrow>Explore all work</Button>
+        <Button
+          href="https://github.com/padillajaa"
+          variant="primary"
+          arrow
+          ariaLabel="Visit Fadil Fradika's GitHub profile"
+        >
+          GitHub profile
+        </Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .about-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about-hero__grid {
+    row-gap: 1.25rem;
+  }
+
+  .about-hero__meta,
+  .about-hero__content {
+    grid-column: 1 / -1;
+  }
+
+  .about-hero__meta {
+    color: var(--color-accent);
+  }
+
+  .about-hero__title {
+    max-width: 17ch;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-hero__lead {
+    margin: 0;
+  }
+
+  .about-hero__note {
+    margin: 1rem 0 0;
+    max-width: 62ch;
+  }
+
+  .about-hero__identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line-subtle);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+  }
+
+  .about-section {
+    padding-top: var(--section-space);
+  }
+
+  .academic-panel {
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .academic-panel__program h3 {
+    margin: 0.7rem 0 0.35rem;
+  }
+
+  .academic-panel__program p {
+    margin: 0;
+  }
+
+  .academic-facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .academic-facts div {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-line-subtle);
+  }
+
+  .academic-facts dt {
+    margin-bottom: 0.4rem;
+  }
+
+  .academic-facts dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .interest-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem var(--grid-gutter);
+  }
+
+  .interest-item {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .interest-item h3 {
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .interest-item p {
+    margin: 0;
+  }
+
+  .about-process {
+    margin-top: 2rem;
+  }
+
+  .about-philosophy {
+    max-width: 72ch;
+    margin: 2rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--color-accent);
+    background-color: var(--color-surface);
+    color: var(--color-ink-secondary);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .about-philosophy p {
+    margin: 0;
+  }
+
+  .career-directions {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2rem;
+  }
+
+  .career-directions li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line-subtle);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    font-weight: 500;
+  }
+
+  .career-directions .type-index {
+    flex: 0 0 auto;
+  }
+
+  .about-projects {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gutter);
+  }
+
+  .about-project {
+    min-width: 0;
+    padding: 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid var(--color-line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .about-project h3 {
+    margin: 0.9rem 0 0.5rem;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .about-project p {
+    margin: 0 0 1rem;
+  }
+
+  .about-project__link {
+    margin-top: auto;
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .about-project:hover h3 {
+    color: var(--color-accent);
+  }
+
+  .about-contact {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-contact h2 {
+    margin: 0.65rem 0 0.45rem;
+  }
+
+  .about-contact p {
+    margin: 0;
+  }
+
+  .about-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .about-hero__meta {
+      grid-column: 1 / span 3;
+    }
+
+    .about-hero__content {
+      grid-column: 4 / span 9;
+    }
+
+    .academic-panel {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: end;
+    }
+
+    .interest-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .career-directions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .about-contact {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .interest-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .about-contact__actions {
+      flex: 0 0 auto;
+    }
+  }
+</style>

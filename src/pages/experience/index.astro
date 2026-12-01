@@ -1,0 +1,312 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import { experience } from '@data/experience';
+import { profile } from '@data/profile';
+
+const hmps = experience.find((entry) => entry.id === 'hmps-masif');
+const festival = experience.find((entry) => entry.id === 'traditional-games-festival');
+const mbkm = experience.find((entry) => entry.id === 'mbkm-pandawa');
+const boxrun = experience.find((entry) => entry.id === 'p2mw-boxrun');
+---
+
+<PageLayout
+  title={`Experience — ${profile.displayName}`}
+  description="Leadership, community engagement, internship experience, entrepreneurship, and academic collaboration."
+>
+  <header class="experience-hero container-editorial">
+    <div class="grid-editorial experience-hero__grid">
+      <div class="experience-hero__meta">
+        <span class="type-index">EXPERIENCE / LEADERSHIP / COLLABORATION</span>
+      </div>
+      <div class="experience-hero__content">
+        <h1 class="type-h1">People, projects, and shared work.</h1>
+        <p class="type-lead">
+          My experience spans student-organization leadership, community engagement, digital media, entrepreneurship, and academic collaboration. Each has taught me something different about working with people and turning ideas into coordinated activity.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="experience-content container-editorial">
+    <section class="experience-group" aria-label="Leadership and organization">
+      <SectionHeading
+        index="01"
+        label="LEADERSHIP & ORGANIZATION"
+        title="HMPS MASIF"
+        subtitle="General Chair (Ketua Umum) · Universitas PGRI Madiun"
+      />
+      {hmps && (
+        <article class="experience-entry">
+          <div class="experience-entry__rail" aria-hidden="true"></div>
+          <div class="experience-entry__content">
+            <div class="experience-entry__meta">
+              <span class="type-index">ORGANIZATIONAL LEADERSHIP</span>
+              {hmps.location && <span class="font-mono-meta">{hmps.location}</span>}
+            </div>
+            <h3 class="type-h3">{hmps.title}</h3>
+            <p class="type-body">
+              I lead and coordinate the Information Systems student association, working with members and divisions to plan activities and support events. I also help coordinate the association’s website development and contribute to organizing activity and budget planning.
+            </p>
+            <ul class="experience-entry__list">
+              <li>Member and division coordination.</li>
+              <li>Event planning and implementation alongside the organization.</li>
+              <li>Coordination around the association website and organizational activities.</li>
+            </ul>
+          </div>
+        </article>
+      )}
+    </section>
+
+    <section class="experience-group" aria-label="Community engagement">
+      <SectionHeading
+        index="02"
+        label="COMMUNITY ENGAGEMENT"
+        title="Festival Permainan Tradisional"
+        subtitle="An HMPS MASIF / UNIPMA community-engagement activity."
+      />
+      {festival && (
+        <article class="experience-entry">
+          <div class="experience-entry__rail" aria-hidden="true"></div>
+          <div class="experience-entry__content">
+            <div class="experience-entry__meta">
+              {festival.period && <span class="type-index">{festival.period}</span>}
+              {festival.location && <span class="font-mono-meta">{festival.location}</span>}
+            </div>
+            <h3 class="type-h3">{festival.title}</h3>
+            <p class="type-body">
+              I facilitated traditional-game sessions alongside fellow students, introducing local children to traditional games and the cultural values around them. The activity encouraged social interaction and community engagement while supporting cultural preservation.
+            </p>
+            <p class="experience-entry__note">
+              This was a collaborative activity; I was one of the student facilitators, not its sole organizer or executor.
+            </p>
+          </div>
+        </article>
+      )}
+    </section>
+
+    <section class="experience-group" aria-label="Professional and internship experience">
+      <SectionHeading
+        index="03"
+        label="PROFESSIONAL / INTERNSHIP"
+        title="MBKM Mandiri"
+        subtitle="Pandawa Digital Media / Lesgow Madiun"
+      />
+      {mbkm && (
+        <article class="experience-entry">
+          <div class="experience-entry__rail" aria-hidden="true"></div>
+          <div class="experience-entry__content">
+            <div class="experience-entry__meta">
+              <span class="type-index">DIGITAL MEDIA</span>
+              {mbkm.location && <span class="font-mono-meta">{mbkm.location}</span>}
+            </div>
+            <h3 class="type-h3">{mbkm.title}</h3>
+            <p class="type-body">
+              I began with the System team and later contributed to the Content team. The experience included exposure to UMKM and event-related content, media reviews, barter-content collaborations, and video editing.
+            </p>
+          </div>
+        </article>
+      )}
+    </section>
+
+    <section class="experience-group" aria-label="Entrepreneurship">
+      <SectionHeading
+        index="04"
+        label="ENTREPRENEURSHIP"
+        title="BOXRUN"
+        subtitle="P2MW student entrepreneurship initiative."
+      />
+      {boxrun && (
+        <article class="experience-entry">
+          <div class="experience-entry__rail" aria-hidden="true"></div>
+          <div class="experience-entry__content">
+            <div class="experience-entry__meta">
+              <span class="type-index">EARLY-STAGE INITIATIVE</span>
+            </div>
+            <h3 class="type-h3">{boxrun.title}</h3>
+            <p class="type-body">
+              BOXRUN is a student entrepreneurship initiative exploring a sports-oriented concept that brings boxing and running together.
+            </p>
+          </div>
+        </article>
+      )}
+    </section>
+
+    <section class="experience-group experience-group--academic" aria-label="Academic collaboration">
+      <SectionHeading
+        index="05"
+        label="ACADEMIC COLLABORATION"
+        title="ICETECH 2026 program reference"
+        subtitle="Academic context connected to the Monitoring Hasil Tani application-development contribution."
+      />
+      <article class="academic-reference surface-panel">
+        <span class="type-index">ASSOCIATED PROJECT · MONITORING HASIL TANI</span>
+        <h3 class="type-h3">
+          “Requirements Analysis for the Development of a Digital Forest Monitoring Application”
+        </h3>
+        <p class="type-body">
+          The ICETECH 2026 program listing is included as academic context for the collaborative application-development work. It is not presented as a separate project or as a claim of publication.
+        </p>
+        <a class="academic-reference__link" href="/work/monitoring-hasil-tani/">
+          Read the Monitoring Hasil Tani case study <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .experience-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .experience-hero__grid {
+    row-gap: 1.25rem;
+  }
+
+  .experience-hero__meta,
+  .experience-hero__content {
+    grid-column: 1 / -1;
+  }
+
+  .experience-hero__meta {
+    color: var(--color-accent);
+  }
+
+  .experience-hero h1 {
+    max-width: 16ch;
+    margin: 0 0 1rem;
+  }
+
+  .experience-hero p {
+    margin: 0;
+  }
+
+  .experience-content {
+    padding-top: var(--section-space);
+  }
+
+  .experience-group + .experience-group {
+    margin-top: var(--section-space);
+  }
+
+  .experience-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .experience-entry__rail {
+    position: relative;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .experience-entry__rail::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: -0.35rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background-color: var(--color-canvas);
+  }
+
+  .experience-entry__content {
+    min-width: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .experience-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .experience-entry h3 {
+    margin: 0 0 0.6rem;
+  }
+
+  .experience-entry p {
+    margin: 0;
+  }
+
+  .experience-entry__list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--color-ink-secondary);
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+
+  .experience-entry__note {
+    margin-top: 1rem !important;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .academic-reference {
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .academic-reference h3 {
+    max-width: 38ch;
+    margin: 0.8rem 0 0.65rem;
+  }
+
+  .academic-reference p {
+    margin: 0;
+  }
+
+  .academic-reference__link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .academic-reference__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 768px) {
+    .experience-hero__meta {
+      grid-column: 1 / span 3;
+    }
+
+    .experience-hero__content {
+      grid-column: 4 / span 9;
+    }
+
+    .experience-entry {
+      grid-template-columns: 3fr 9fr;
+      gap: var(--grid-gutter);
+    }
+
+    .experience-entry__rail {
+      grid-column: 1;
+    }
+
+    .experience-entry__content {
+      grid-column: 2;
+      max-width: 74ch;
+    }
+  }
+</style>
