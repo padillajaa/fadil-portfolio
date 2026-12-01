@@ -33,25 +33,25 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Editorial Type Scale */
-  --text-display: clamp(2.35rem, 4.6vw, 4.125rem);
-  --text-h1: clamp(2rem, 3.6vw, 3.25rem);
-  --text-h2: clamp(1.5rem, 2.4vw, 2.125rem);
-  --text-h3: clamp(1.1875rem, 1.5vw, 1.4375rem);
-  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
-  --text-body: 1rem;
-  --text-sm: 0.875rem;
-  --text-xs: 0.75rem;
-  --text-mono: 0.75rem;
+  --text-display: clamp(3rem, calc(4.5vw + 1rem), 4.5rem);
+  --text-h1: clamp(2.25rem, 4.4vw, 4rem);
+  --text-h2: clamp(1.75rem, 3.25vw, 2.875rem);
+  --text-h3: clamp(1.25rem, 1.65vw, 1.625rem);
+  --text-lead: clamp(1.125rem, calc(1.05rem + 0.45vw), 1.375rem);
+  --text-body: clamp(1rem, calc(0.975rem + 0.2vw), 1.125rem);
+  --text-sm: clamp(1rem, calc(0.97rem + 0.2vw), 1.0625rem);
+  --text-xs: 0.8125rem;
+  --text-mono: 0.8125rem;
 
   /* Measure */
-  --measure-prose: 64ch;
+  --measure-prose: 68ch;
   --measure-wide: 76ch;
 
   /* Spacing & Layout */
   --container-max: 82.5rem; /* 1320px */
   --container-pad: clamp(1.25rem, 4vw, 3.5rem);
   --nav-height: 4.25rem;
-  --section-space: clamp(4rem, 8vw, 7.5rem);
+  --section-space: clamp(4.5rem, 8vw, 8rem);
   --grid-gutter: clamp(1rem, 2vw, 1.75rem);
 
   /* Radii — restrained editorial geometry */

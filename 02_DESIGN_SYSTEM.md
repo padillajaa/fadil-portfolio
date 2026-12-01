@@ -66,8 +66,11 @@ Arah tipografi:
 - Mono: JetBrains Mono atau IBM Plex Mono hanya untuk metadata kecil, nomor indeks, label status, dan detail teknis.
 
 Rules:
+- Hero headline fluid sekitar 48–88px; page headings 36–64px; section headings 28–46px.
+- Card headings sekitar 20–26px; lead copy 18–22px; body copy 16–18px.
+- Metadata dan label mono minimal 13px; gunakan JetBrains Mono hanya untuk label singkat dan detail teknis.
 - Heading besar, tetapi jangan sampai menjadi poster yang mengorbankan pemahaman.
-- Body text nyaman dibaca dengan line-height sekitar 1.55–1.75.
+- Body text nyaman dibaca dengan line-height sekitar 1.6–1.75.
 - Batasi lebar paragraf panjang agar tidak terlalu melebar.
 - Hindari penggunaan uppercase untuk semua teks.
 - Gunakan font weight dan ukuran untuk membangun hierarki, bukan warna berlebihan.

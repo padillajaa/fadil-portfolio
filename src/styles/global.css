@@ -46,7 +46,7 @@
     flex-direction: column;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    line-height: 1.6;
+    line-height: 1.65;
     transition:
       background-color var(--duration-base) var(--ease-out),
       color var(--duration-base) var(--ease-out);
